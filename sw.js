@@ -2,7 +2,7 @@
    L - AURA GANG | SERVICE WORKER
 ================================= */
 
-const CACHE_NAME = "aura-gang-v15";
+const CACHE_NAME = "aura-gang-v19";
 
 const CORE_FILES = [
   "/",
@@ -34,6 +34,8 @@ const CORE_FILES = [
   "/favicon.png",
   "/favicon-32.png",
   "/hero.png",
+  "/fonts/chopsic.woff",
+  "/fonts/bassy.woff",
 ];
 
 const ALLOWLIST = new Set(CORE_FILES);
@@ -121,7 +123,7 @@ self.addEventListener("fetch", (event) => {
 
   const isCodeOrDoc =
     event.request.mode === "navigate" ||
-    !requestURL.pathname.endsWith(".png");
+    (!requestURL.pathname.endsWith(".png") && !requestURL.pathname.endsWith(".woff"));
 
   if (isCodeOrDoc) {
     event.respondWith(

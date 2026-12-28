@@ -1,10 +1,9 @@
 /* =====================================================
-   AURA GANG — LIQUID WEB SHOOTERS, 3D WEB & SWIPE DECK
+   AURA GANG — PRESS-AND-HOLD WEB SHOOTER, 3D WEB & DECK
 ===================================================== */
 
 const TAU = Math.PI * 2;
 const PARTICLE_COUNT = 1350;
-const SVG_NS = "http://www.w3.org/2000/svg";
 
 // 3D spiderweb particle shape
 function webShape(i) {
@@ -82,7 +81,7 @@ document.querySelectorAll(".hero-radial-web").forEach((svgEl) => {
   svgEl.innerHTML = lines.map((d) => `<path d="${d}"/>`).join("");
 });
 
-// Scroll-reveal observer for tip cards
+// Scroll-reveal observer for quick note cards
 const revealObserver =
   !reducedMotion && "IntersectionObserver" in window
     ? new IntersectionObserver(
@@ -138,120 +137,208 @@ window.addEventListener("scroll", handleScroll, { passive: true });
 window.addEventListener("resize", handleScroll, { passive: true });
 handleScroll();
 
-// Interactive Web Shooters (long SVG web strands + splat burst)
-const shooterLayer = document.getElementById("webShooterLayer");
+// Buttonless press-and-hold web shooter:
+// Fires from the nearest bottom corner, tracks finger/cursor, detaches and drops on release.
+(() => {
+  if (reducedMotion) return;
 
-function createSvgEl(tag, attrs) {
-  const el = document.createElementNS(SVG_NS, tag);
-  Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
-  return el;
-}
+  const shooterCanvas = document.createElement("canvas");
+  shooterCanvas.className = "web-shooter-layer";
+  shooterCanvas.setAttribute("aria-hidden", "true");
+  document.body.appendChild(shooterCanvas);
 
-function shootWeb(origin = "both", subtle = false) {
-  if (!shooterLayer || reducedMotion) return;
+  const g = shooterCanvas.getContext ? shooterCanvas.getContext("2d") : null;
+  if (!g) return;
 
-  const vw = Math.max(320, window.innerWidth || 390);
-  const vh = Math.max(480, window.innerHeight || 844);
-  shooterLayer.setAttribute("viewBox", `0 0 ${vw} ${vh}`);
+  const activeWebs = new Map();
+  let releasedWebs = [];
+  let rafId = null;
 
-  const shots = [];
-  if (origin === "left" || origin === "both") {
-    shots.push({
-      sx: 0,
-      sy: vh * 0.86,
-      tx: vw * (origin === "left" ? 0.72 : 0.62),
-      ty: vh * (subtle ? 0.52 : 0.16),
-    });
-  }
-  if (origin === "right" || origin === "both") {
-    shots.push({
-      sx: vw,
-      sy: vh * 0.84,
-      tx: vw * (origin === "right" ? 0.28 : 0.36),
-      ty: vh * (subtle ? 0.48 : 0.2),
-    });
+  function resizeShooter() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    shooterCanvas.width = Math.round(vw * dpr);
+    shooterCanvas.height = Math.round(vh * dpr);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  shots.forEach((shot) => {
-    const group = createSvgEl("g", {});
-    const midX = (shot.sx + shot.tx) / 2 + (Math.random() - 0.5) * 44;
-    const midY = (shot.sy + shot.ty) / 2 - 28;
-    const mainD = `M${shot.sx.toFixed(1)} ${shot.sy.toFixed(1)} Q${midX.toFixed(1)} ${midY.toFixed(1)} ${shot.tx.toFixed(1)} ${shot.ty.toFixed(1)}`;
+  window.addEventListener("resize", resizeShooter, { passive: true });
+  resizeShooter();
 
-    // Crimson liquid glow strand
-    group.appendChild(
-      createSvgEl("path", {
-        d: mainD,
-        pathLength: "1",
-        class: "web-shot-glow",
-        "stroke-width": subtle ? "3.2" : "5.2",
-      })
-    );
+  function startWeb(id, x, y) {
+    releaseWeb(id);
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const sx = x < vw / 2 ? 0 : vw;
+    activeWebs.set(id, {
+      sx,
+      sy: vh,
+      x,
+      y,
+      tx: x,
+      ty: y,
+      vx: 0,
+      vy: 0,
+      born: performance.now(),
+      released: 0,
+      dropY: 0,
+      dropVel: 0,
+    });
+    if (!rafId) {
+      rafId = window.requestAnimationFrame(drawFrame);
+    }
+  }
 
-    // Core crisp silk strand
-    group.appendChild(
-      createSvgEl("path", {
-        d: mainD,
-        pathLength: "1",
-        class: "web-shot-strand",
-        "stroke-width": subtle ? "1.3" : "2.1",
-      })
-    );
+  function moveWeb(id, x, y) {
+    const w = activeWebs.get(id);
+    if (!w) return;
+    w.tx = x;
+    w.ty = y;
+  }
 
-    // Secondary braided silk line
-    const braidD = `M${shot.sx.toFixed(1)} ${(shot.sy + 14).toFixed(1)} Q${(midX + 18).toFixed(1)} ${(midY + 24).toFixed(1)} ${shot.tx.toFixed(1)} ${shot.ty.toFixed(1)}`;
-    group.appendChild(
-      createSvgEl("path", {
-        d: braidD,
-        pathLength: "1",
-        class: "web-shot-strand",
-        "stroke-width": "1",
-      })
-    );
+  function releaseWeb(id) {
+    const w = activeWebs.get(id);
+    if (!w) return;
+    activeWebs.delete(id);
+    w.released = performance.now();
+    releasedWebs.push(w);
+    if (!rafId) {
+      rafId = window.requestAnimationFrame(drawFrame);
+    }
+  }
 
-    // Web burst reticle at anchor point
-    if (!subtle) {
-      const splat = createSvgEl("g", { class: "web-shot-splat" });
-      for (let r = 14; r <= 38; r += 12) {
-        splat.appendChild(
-          createSvgEl("circle", {
-            cx: shot.tx.toFixed(1),
-            cy: shot.ty.toFixed(1),
-            r: String(r),
-          })
-        );
-      }
-      for (let k = 0; k < 8; k += 1) {
-        const ang = (k / 8) * TAU;
-        splat.appendChild(
-          createSvgEl("line", {
-            x1: shot.tx.toFixed(1),
-            y1: shot.ty.toFixed(1),
-            x2: (shot.tx + Math.cos(ang) * 46).toFixed(1),
-            y2: (shot.ty + Math.sin(ang) * 46).toFixed(1),
-          })
-        );
-      }
-      group.appendChild(splat);
+  function releaseAll() {
+    Array.from(activeWebs.keys()).forEach((id) => releaseWeb(id));
+  }
+
+  function drawStrand(w, now) {
+    const isReleased = w.released > 0;
+    const fade = isReleased ? Math.max(0, 1 - (now - w.released) / 480) : 1;
+    if (fade <= 0) return false;
+
+    if (isReleased) {
+      // Gravity drop when released
+      w.dropVel += 1.45;
+      w.dropY += w.dropVel;
+      w.vx *= 0.88;
+      w.vy *= 0.88;
+      w.x += w.vx;
+      w.y += w.vy;
+    } else {
+      // Spring follow toward finger or pointer
+      w.vx = (w.vx + (w.tx - w.x) * 0.24) * 0.68;
+      w.vy = (w.vy + (w.ty - w.y) * 0.24) * 0.68;
+      w.x += w.vx;
+      w.y += w.vy;
     }
 
-    shooterLayer.appendChild(group);
-    window.setTimeout(() => {
-      group.remove();
-    }, 840);
-  });
-}
+    const shootProgress = Math.min(1, (now - w.born) / 135);
+    const eased = 1 - Math.pow(1 - shootProgress, 3);
+    const targetX = w.x;
+    const targetY = w.y + w.dropY;
+    const ex = w.sx + (targetX - w.sx) * eased;
+    const ey = w.sy + (targetY - w.sy) * eased;
 
-document.querySelectorAll("[data-web-shoot]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const dir = btn.dataset.webShoot || "both";
-    shootWeb(dir, false);
+    const sag = 22 + (1 - fade) * 150;
+    const mx = (w.sx + ex) / 2 - w.vx * 2.8;
+    const my = (w.sy + ey) / 2 + sag - w.vy * 2.8;
+
+    g.save();
+    g.globalAlpha = fade;
+    g.strokeStyle = "#fff4ea";
+    g.shadowColor = "#c81422";
+    g.shadowBlur = 10;
+    g.lineCap = "round";
+
+    // Braided core strand + twin silk threads
+    const strands = [
+      [0, 2.3],
+      [9, 0.85],
+      [-9, 0.85],
+    ];
+    for (let i = 0; i < strands.length; i += 1) {
+      const [offset, width] = strands[i];
+      g.lineWidth = width;
+      g.beginPath();
+      g.moveTo(w.sx, w.sy);
+      g.quadraticCurveTo(mx + offset, my + offset, ex, ey);
+      g.stroke();
+    }
+
+    // Radial anchor web burst once the strand lands
+    if (shootProgress >= 0.92) {
+      const splatScale = 0.72 + 0.28 * Math.min(1, (now - w.born - 120) / 110);
+      g.lineWidth = 1.05;
+      for (let k = 0; k < 8; k += 1) {
+        const ang = (k / 8) * TAU;
+        const nextAng = ang + TAU / 8;
+        const outer = 34 * splatScale;
+        g.beginPath();
+        g.moveTo(ex, ey);
+        g.lineTo(ex + Math.cos(ang) * outer, ey + Math.sin(ang) * outer);
+        const rings = [13 * splatScale, 25 * splatScale];
+        for (let rIdx = 0; rIdx < rings.length; rIdx += 1) {
+          const r = rings[rIdx];
+          g.moveTo(ex + Math.cos(ang) * r, ey + Math.sin(ang) * r);
+          g.lineTo(ex + Math.cos(nextAng) * r, ey + Math.sin(nextAng) * r);
+        }
+        g.stroke();
+      }
+    }
+
+    g.restore();
+    return true;
+  }
+
+  function drawFrame(now) {
+    g.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    activeWebs.forEach((w) => drawStrand(w, now));
+    releasedWebs = releasedWebs.filter((w) => drawStrand(w, now));
+    rafId =
+      activeWebs.size || releasedWebs.length
+        ? window.requestAnimationFrame(drawFrame)
+        : null;
+  }
+
+  // Passive touch listeners keep native vertical/horizontal scrolling smooth
+  const handleTouches = (fn) => (e) => {
+    const list = e.changedTouches || [];
+    for (let i = 0; i < list.length; i += 1) {
+      const t = list[i];
+      fn(t.identifier, t.clientX, t.clientY);
+    }
+  };
+  const passiveOpts = { passive: true };
+
+  window.addEventListener("touchstart", handleTouches(startWeb), passiveOpts);
+  window.addEventListener("touchmove", handleTouches(moveWeb), passiveOpts);
+  window.addEventListener("touchend", handleTouches(releaseWeb), passiveOpts);
+  window.addEventListener("touchcancel", handleTouches(releaseWeb), passiveOpts);
+
+  // Desktop mouse & pen support
+  window.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "touch" && e.button === 0) {
+      startWeb("mouse", e.clientX, e.clientY);
+    }
   });
-});
+  window.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "touch") {
+      moveWeb("mouse", e.clientX, e.clientY);
+    }
+  });
+  ["pointerup", "pointercancel", "dragstart"].forEach((evName) => {
+    window.addEventListener(evName, () => releaseWeb("mouse"));
+  });
+  window.addEventListener("blur", releaseAll);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) releaseAll();
+  });
+})();
 
 // Interactive 3D particle spiderweb (home page)
 const canvas = document.getElementById("particleCanvas");
-const ctx = canvas ? canvas.getContext("2d") : null;
+const ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
 
 if (canvas && ctx) {
   const particles = Array.from({ length: PARTICLE_COUNT }, (_, i) => webShape(i));
@@ -321,7 +408,7 @@ if (canvas && ctx) {
 
   canvas.addEventListener("pointerdown", (e) => {
     canvasDragging = [e.clientX, e.clientY];
-    canvas.setPointerCapture(e.pointerId);
+    if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
   });
 
   canvas.addEventListener("pointermove", (e) => {
@@ -348,7 +435,7 @@ if (canvas && ctx) {
   animate();
 }
 
-// Horizontal Swiping Offer Deck
+// Horizontal Swiping Offer Deck (mobile) / Grid (desktop)
 const deckViewport = document.getElementById("deckViewport");
 const deckCards = deckViewport ? Array.from(deckViewport.querySelectorAll(".spidy-card")) : [];
 const deckPrevBtn = document.getElementById("deckPrev");
@@ -359,16 +446,14 @@ const deckDotsEl = document.getElementById("deckDots");
 if (deckViewport && deckCards.length) {
   let activeIndex = 0;
 
-  // Build liquid capsule indicator dots
-  const dotButtons = deckCards.map((card, idx) => {
+  // Build accessible capsule indicator dots (>=44px tall thumb target)
+  const dotButtons = deckCards.map((_, idx) => {
     const dot = document.createElement("button");
     dot.type = "button";
     dot.className = "deck-dot";
     dot.setAttribute("aria-label", `Show offer ${idx + 1}`);
     dot.setAttribute("aria-current", String(idx === 0));
-    dot.addEventListener("click", () => {
-      goToCard(idx, idx > activeIndex ? "right" : "left");
-    });
+    dot.addEventListener("click", () => goToCard(idx));
     if (deckDotsEl) deckDotsEl.appendChild(dot);
     return dot;
   });
@@ -392,22 +477,21 @@ if (deckViewport && deckCards.length) {
     if (deckNextBtn) deckNextBtn.disabled = activeIndex === deckCards.length - 1;
   }
 
-  function goToCard(idx, webDir) {
+  function goToCard(idx) {
     const clamped = Math.max(0, Math.min(deckCards.length - 1, idx));
     const targetCard = deckCards[clamped];
     if (!targetCard) return;
 
-    const padLeft = parseFloat(window.getComputedStyle(deckViewport).paddingLeft) || 18;
+    const padLeft = parseFloat(window.getComputedStyle(deckViewport).paddingLeft) || 16;
     deckViewport.scrollTo({
       left: Math.max(0, targetCard.offsetLeft - padLeft),
       behavior: reducedMotion ? "auto" : "smooth",
     });
 
     updateDeckUI(clamped);
-    if (webDir) shootWeb(webDir, true);
   }
 
-  // Track active card smoothly during native swipe or scroll
+  // Track active card smoothly during native mobile swipe
   let scrollRaf = null;
   deckViewport.addEventListener(
     "scroll",
@@ -415,7 +499,8 @@ if (deckViewport && deckCards.length) {
       if (scrollRaf) return;
       scrollRaf = window.requestAnimationFrame(() => {
         scrollRaf = null;
-        const padLeft = parseFloat(window.getComputedStyle(deckViewport).paddingLeft) || 18;
+        if (deckViewport.scrollWidth <= deckViewport.clientWidth + 4) return;
+        const padLeft = parseFloat(window.getComputedStyle(deckViewport).paddingLeft) || 16;
         const targetX = deckViewport.scrollLeft + padLeft;
         let closestIdx = 0;
         let minDist = Infinity;
@@ -433,7 +518,7 @@ if (deckViewport && deckCards.length) {
     { passive: true }
   );
 
-  // Desktop mouse drag-to-swipe without accidentally opening links
+  // Mouse drag-to-swipe only when carousel overflows (mobile/narrow width)
   let pointerDown = false;
   let startX = 0;
   let startScrollLeft = 0;
@@ -441,6 +526,7 @@ if (deckViewport && deckCards.length) {
 
   deckViewport.addEventListener("pointerdown", (e) => {
     if (e.pointerType !== "mouse") return;
+    if (deckViewport.scrollWidth <= deckViewport.clientWidth + 4) return;
     pointerDown = true;
     startX = e.clientX;
     startScrollLeft = deckViewport.scrollLeft;
@@ -469,23 +555,23 @@ if (deckViewport && deckCards.length) {
     }
   });
 
-  deckPrevBtn?.addEventListener("click", () => goToCard(activeIndex - 1, "left"));
-  deckNextBtn?.addEventListener("click", () => goToCard(activeIndex + 1, "right"));
+  deckPrevBtn?.addEventListener("click", () => goToCard(activeIndex - 1));
+  deckNextBtn?.addEventListener("click", () => goToCard(activeIndex + 1));
 
   deckViewport.addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight") {
       e.preventDefault();
-      goToCard(activeIndex + 1, "right");
+      goToCard(activeIndex + 1);
     } else if (e.key === "ArrowLeft") {
       e.preventDefault();
-      goToCard(activeIndex - 1, "left");
+      goToCard(activeIndex - 1);
     }
   });
 
   updateDeckUI(0);
 }
 
-// One-tap coupon / invite code copy buttons
+// One-tap coupon / invite code copy buttons (subpages)
 document.querySelectorAll("[data-copy-code]").forEach((btn) => {
   const defaultLabel = btn.textContent;
   let resetTimer = null;

@@ -1,0 +1,4436 @@
+
+
+===== FILE: index.html =====
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Aura Gang</title>
+
+  <meta name="description" content="Active offers, vouchers, and bonus drops tagged clearly so you can swipe and jump straight in.">
+  <meta name="theme-color" content="#070608">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Aura Gang">
+  <meta property="og:description" content="Active offers, vouchers, and bonus drops tagged clearly so you can swipe and jump straight in.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+
+  <!-- App Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=16">
+</head>
+<body id="top">
+
+  <!-- Ambient Liquid Obsidian Background -->
+  <div class="liquid-bg" aria-hidden="true">
+    <div class="liquid-blob liquid-blob-a"></div>
+    <div class="liquid-blob liquid-blob-b"></div>
+    <div class="liquid-blob liquid-blob-c"></div>
+  </div>
+
+  <!-- Decorative Corner Spiderwebs -->
+  <div class="web-layer" aria-hidden="true">
+    <svg class="web web-tl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+    <svg class="web web-br" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  </div>
+
+  <!-- Long Scroll-Linked Vertical Web Strand & Hanging Spider -->
+  <div class="spider-thread" id="spiderThread" aria-hidden="true"></div>
+  <div class="hang-spider" id="hangSpider" aria-hidden="true">
+    <svg viewBox="0 0 60 50" aria-hidden="true">
+      <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+      <circle cx="25" cy="27" r="4" fill="#C81422"/>
+      <circle cx="35" cy="27" r="4" fill="#C81422"/>
+    </svg>
+  </div>
+
+  <!-- Full-Viewport Interactive Web Shooter Layer -->
+
+  <div class="page-shell">
+
+    <!-- Floating Liquid Glass Header -->
+    <header class="site-header">
+      <a href="#top" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Aura Gang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#offers" class="nav-link" aria-current="page">Offers</a>
+        <a href="terms.html" class="nav-link">Terms</a>
+        <a href="privacy.html" class="nav-link">Privacy</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="header-cta" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- Monumental Hero: Radial Web + Sweeping Light + Wordmark behind 3D Web -->
+      <section class="hero" aria-labelledby="heroTitle">
+        <svg class="hero-radial-web" viewBox="0 0 600 600" aria-hidden="true"></svg>
+        <div class="hero-sheen" aria-hidden="true"></div>
+
+        <div class="hero-wordmark-stage">
+          <h1 class="hero-title" id="heroTitle">Aura Gang</h1>
+          <div class="hero-canvas-layer">
+            <canvas class="particle-canvas" id="particleCanvas" role="img" aria-label="Interactive rotating 3D web particle shape"></canvas>
+          </div>
+        </div>
+
+        <div class="hero-meta">
+
+          <p class="hero-sub">Every live offer in one place. Open a card for the steps and links.</p>
+<p class="web-hint">Press and hold anywhere to shoot a web.</p>
+
+          <div class="hero-actions">
+            <a class="cta" href="#offers">See offers</a>
+            <a class="cta-secondary" href="https://t.me/+7HpLlgMG-nE0OTk1" target="_blank" rel="noopener noreferrer">Join Telegram</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Horizontal Swiping Offer Deck -->
+      <section class="offer-section" id="offers" aria-labelledby="offerHeading">
+        <div class="deck-header">
+          <div>
+            <h2 class="section-heading" id="offerHeading">Active offers</h2>
+            <p class="deck-sub">Open a card to see how to claim it.</p>
+          </div>
+
+          <div class="deck-controls" aria-label="Offer deck controls">
+            <span class="deck-counter" id="deckCounter">01 / 08</span>
+            <button type="button" class="deck-arrow" id="deckPrev" aria-label="Previous offer" disabled>←</button>
+            <button type="button" class="deck-arrow" id="deckNext" aria-label="Next offer">→</button>
+          </div>
+        </div>
+
+        <div class="deck-viewport" id="deckViewport" tabindex="0" role="region" aria-label="Swipeable offer cards">
+
+          <a href="bhim.html" class="spidy-card is-active" aria-label="01 BHIM Milestone Offer, flat ₹30 or ₹20 cashback after 8 transactions of ₹21. Cashback, UPI, App. Open full details">
+            <svg class="card-web card-web-tr" viewBox="0 0 200 200" aria-hidden="true"></svg>
+            <svg class="card-web card-web-bl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+
+            <div class="spidy-card-top">
+              <span class="spidy-card-num">01</span>
+              <p class="spidy-card-kicker">
+                <span>Cashback</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>UPI</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>App</span>
+              </p>
+            </div>
+
+            <div class="spidy-card-main">
+              <h3 class="spidy-card-title">BHIM Milestone</h3>
+              <div class="spidy-card-profit">
+                <span class="spidy-profit-value">₹30 / ₹20 back</span>
+                <span class="spidy-profit-sub">8 txns × ₹21 · BHIM App</span>
+              </div>
+            </div>
+
+            <div class="spidy-card-foot">
+              <span class="spidy-spider" aria-hidden="true">
+                <svg viewBox="0 0 60 50" aria-hidden="true">
+                  <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+                  <circle cx="25" cy="27" r="4" fill="#C81422"/>
+                  <circle cx="35" cy="27" r="4" fill="#C81422"/>
+                </svg>
+              </span>
+              <span class="spidy-card-btn">Full details →</span>
+            </div>
+          </a>
+
+          <a href="paytm.html" class="spidy-card" aria-label="02 Paytm Data Offer, 1GB or 2GB data at ₹1 for Vi, Airtel, and BSNL. Paid Loot, Recharge, App. Open full details and promo codes">
+            <svg class="card-web card-web-tr" viewBox="0 0 200 200" aria-hidden="true"></svg>
+            <svg class="card-web card-web-bl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+
+            <div class="spidy-card-top">
+              <span class="spidy-card-num">02</span>
+              <p class="spidy-card-kicker">
+                <span>Paid Loot</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>Recharge</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>App</span>
+              </p>
+            </div>
+
+            <div class="spidy-card-main">
+              <h3 class="spidy-card-title">Paytm Data Offer</h3>
+              <div class="spidy-card-profit">
+                <span class="spidy-profit-value">Data @ ₹1</span>
+                <span class="spidy-profit-sub">Vi · Airtel · BSNL</span>
+              </div>
+            </div>
+
+            <div class="spidy-card-foot">
+              <span class="spidy-spider" aria-hidden="true">
+                <svg viewBox="0 0 60 50" aria-hidden="true">
+                  <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+                  <circle cx="25" cy="27" r="4" fill="#C81422"/>
+                  <circle cx="35" cy="27" r="4" fill="#C81422"/>
+                </svg>
+              </span>
+              <span class="spidy-card-btn">Full details →</span>
+            </div>
+          </a>
+
+          <a href="uonomaster.html" class="spidy-card" aria-label="03 Uono Master, ₹60 sign up bonus. Free Loot, App, Bank, UPI, SMS Tasks. Open full details and video">
+            <svg class="card-web card-web-tr" viewBox="0 0 200 200" aria-hidden="true"></svg>
+            <svg class="card-web card-web-bl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+
+            <div class="spidy-card-top">
+              <span class="spidy-card-num">03</span>
+              <p class="spidy-card-kicker">
+                <span>Free Loot</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>App</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>Bank / UPI</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>5 SMS Tasks</span>
+              </p>
+            </div>
+
+            <div class="spidy-card-main">
+              <h3 class="spidy-card-title">Uono Master</h3>
+              <div class="spidy-card-profit">
+                <span class="spidy-profit-value">₹60 sign up</span>
+                <span class="spidy-profit-sub">Min withdraw ₹100 · Video</span>
+              </div>
+            </div>
+
+            <div class="spidy-card-foot">
+              <span class="spidy-spider" aria-hidden="true">
+                <svg viewBox="0 0 60 50" aria-hidden="true">
+                  <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+                  <circle cx="25" cy="27" r="4" fill="#C81422"/>
+                  <circle cx="35" cy="27" r="4" fill="#C81422"/>
+                </svg>
+              </span>
+              <span class="spidy-card-btn">Full details →</span>
+            </div>
+          </a>
+
+          <a href="lazypay.html" class="spidy-card" aria-label="04 LazyPay ₹10 Amazon Gift Card at ₹5. Paid Loot, Gift Voucher, App. Open full details">
+            <svg class="card-web card-web-tr" viewBox="0 0 200 200" aria-hidden="true"></svg>
+            <svg class="card-web card-web-bl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+
+            <div class="spidy-card-top">
+              <span class="spidy-card-num">04</span>
+              <p class="spidy-card-kicker">
+                <span>Paid Loot</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>Gift Voucher</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>App</span>
+              </p>
+            </div>
+
+            <div class="spidy-card-main">
+              <h3 class="spidy-card-title">LazyPay Amazon Card</h3>
+              <div class="spidy-card-profit">
+                <span class="spidy-profit-value">₹5 for ₹10</span>
+                <span class="spidy-profit-sub">50% off · LazyPay App</span>
+              </div>
+            </div>
+
+            <div class="spidy-card-foot">
+              <span class="spidy-spider" aria-hidden="true">
+                <svg viewBox="0 0 60 50" aria-hidden="true">
+                  <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+                  <circle cx="25" cy="27" r="4" fill="#C81422"/>
+                  <circle cx="35" cy="27" r="4" fill="#C81422"/>
+                </svg>
+              </span>
+              <span class="spidy-card-btn">Full details →</span>
+            </div>
+          </a>
+
+          <a href="offer.html" class="spidy-card" aria-label="05 Amazon Voucher Offer, ₹25 profit. Paid Loot, UPI, Gift Voucher. Open full details and video walkthrough">
+            <svg class="card-web card-web-tr" viewBox="0 0 200 200" aria-hidden="true"></svg>
+            <svg class="card-web card-web-bl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+
+            <div class="spidy-card-top">
+              <span class="spidy-card-num">05</span>
+              <p class="spidy-card-kicker">
+                <span>Paid Loot</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>UPI</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>Gift Voucher</span>
+              </p>
+            </div>
+
+            <div class="spidy-card-main">
+              <h3 class="spidy-card-title">Amazon Voucher Offer</h3>
+              <div class="spidy-card-profit">
+                <span class="spidy-profit-value">₹25 profit</span>
+                <span class="spidy-profit-sub">Pay ₹50 · Till 31 Dec</span>
+              </div>
+            </div>
+
+            <div class="spidy-card-foot">
+              <span class="spidy-spider" aria-hidden="true">
+                <svg viewBox="0 0 60 50" aria-hidden="true">
+                  <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+                  <circle cx="25" cy="27" r="4" fill="#C81422"/>
+                  <circle cx="35" cy="27" r="4" fill="#C81422"/>
+                </svg>
+              </span>
+              <span class="spidy-card-btn">Full details →</span>
+            </div>
+          </a>
+
+          <a href="quiz.html" class="spidy-card" aria-label="06 Super Chennai Quiz, ₹300 daily reward. Free Loot, Gift Voucher, Min 18–24 XP. Open full details">
+            <svg class="card-web card-web-tr" viewBox="0 0 200 200" aria-hidden="true"></svg>
+            <svg class="card-web card-web-bl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+
+            <div class="spidy-card-top">
+              <span class="spidy-card-num">06</span>
+              <p class="spidy-card-kicker">
+                <span>Free Loot</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>Gift Voucher</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>Min 18–24 XP</span>
+              </p>
+            </div>
+
+            <div class="spidy-card-main">
+              <h3 class="spidy-card-title">Super Chennai Quiz</h3>
+              <div class="spidy-card-profit">
+                <span class="spidy-profit-value">₹300 reward</span>
+                <span class="spidy-profit-sub">3 winners daily · 1× / number</span>
+              </div>
+            </div>
+
+            <div class="spidy-card-foot">
+              <span class="spidy-spider" aria-hidden="true">
+                <svg viewBox="0 0 60 50" aria-hidden="true">
+                  <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+                  <circle cx="25" cy="27" r="4" fill="#C81422"/>
+                  <circle cx="35" cy="27" r="4" fill="#C81422"/>
+                </svg>
+              </span>
+              <span class="spidy-card-btn">Full details →</span>
+            </div>
+          </a>
+
+          <a href="vi.html" class="spidy-card" aria-label="07 Vi Buy 1 Get 1 Recharge Offer, ₹349 free. Paid Loot, Recharge, App. Open full details">
+            <svg class="card-web card-web-tr" viewBox="0 0 200 200" aria-hidden="true"></svg>
+            <svg class="card-web card-web-bl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+
+            <div class="spidy-card-top">
+              <span class="spidy-card-num">07</span>
+              <p class="spidy-card-kicker">
+                <span>Paid Loot</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>Recharge</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>App</span>
+              </p>
+            </div>
+
+            <div class="spidy-card-main">
+              <h3 class="spidy-card-title">Vi BOGO Recharge</h3>
+              <div class="spidy-card-profit">
+                <span class="spidy-profit-value">₹349 free</span>
+                <span class="spidy-profit-sub">56 days · 1.5GB/day</span>
+              </div>
+            </div>
+
+            <div class="spidy-card-foot">
+              <span class="spidy-spider" aria-hidden="true">
+                <svg viewBox="0 0 60 50" aria-hidden="true">
+                  <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+                  <circle cx="25" cy="27" r="4" fill="#C81422"/>
+                  <circle cx="35" cy="27" r="4" fill="#C81422"/>
+                </svg>
+              </span>
+              <span class="spidy-card-btn">Full details →</span>
+            </div>
+          </a>
+
+          <a href="winfix.html" class="spidy-card" aria-label="08 Winfix ₹100 Bonus. Free Loot, Bank, 18+. Open full details">
+            <svg class="card-web card-web-tr" viewBox="0 0 200 200" aria-hidden="true"></svg>
+            <svg class="card-web card-web-bl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+
+            <div class="spidy-card-top">
+              <span class="spidy-card-num">08</span>
+              <p class="spidy-card-kicker">
+                <span>Free Loot</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>Bank</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>18+</span>
+              </p>
+            </div>
+
+            <div class="spidy-card-main">
+              <h3 class="spidy-card-title">Winfix Bonus</h3>
+              <div class="spidy-card-profit">
+                <span class="spidy-profit-value">₹100 free</span>
+                <span class="spidy-profit-sub">Code: freecash100</span>
+              </div>
+            </div>
+
+            <div class="spidy-card-foot">
+              <span class="spidy-spider" aria-hidden="true">
+                <svg viewBox="0 0 60 50" aria-hidden="true">
+                  <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+                  <circle cx="25" cy="27" r="4" fill="#C81422"/>
+                  <circle cx="35" cy="27" r="4" fill="#C81422"/>
+                </svg>
+              </span>
+              <span class="spidy-card-btn">Full details →</span>
+            </div>
+          </a>
+
+        </div>
+
+        <div class="deck-dots" id="deckDots" aria-label="Offer slides"></div>
+      </section>
+
+      <!-- Quick Notes -->
+      <section class="details-section" aria-label="Quick notes">
+        <ul class="details-list">
+          <li>
+            <span class="item-index">01</span>
+            <div class="item-body">
+              <h3 class="item-title">Check the labels on every card</h3>
+              <p class="item-desc">Each card clearly notes Free Loot, Paid Loot, or Cashback plus Bank, UPI, Gift Voucher, Recharge, App, or SMS Tasks.</p>
+            </div>
+          </li>
+          <li>
+            <span class="item-index">02</span>
+            <div class="item-body">
+              <h3 class="item-title">Open full details before starting</h3>
+              <p class="item-desc">Tap any card to read step-by-step guides, copy promo or invite codes, view screenshots, and watch walkthrough videos.</p>
+            </div>
+          </li>
+          <li>
+            <span class="item-index">03</span>
+            <div class="item-body">
+              <h3 class="item-title">Read campaign rules first</h3>
+              <p class="item-desc">Verify eligibility, withdrawal minimums, fees, and expiry windows on the linked app or website before paying or sharing details.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Symbiote Liquid Drip Transition -->
+    <div class="liquid-drip-wrap" aria-hidden="true">
+      <svg class="liquid-drip-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,0 L1440,0 L1440,34 C1380,34 1372,88 1344,88 C1316,88 1310,36 1254,36 C1190,36 1184,112 1152,112 C1120,112 1112,32 1038,32 C972,32 968,78 938,78 C908,78 898,28 824,28 C762,28 756,104 720,104 C684,104 676,34 612,34 C548,34 542,84 510,84 C478,84 470,30 398,30 C332,30 326,110 294,110 C262,110 256,36 184,36 C126,36 118,74 88,74 C58,74 50,30 0,30 Z" fill="#790B13" opacity="0.52"/>
+        <path d="M0,0 L1440,0 L1440,18 C1392,18 1384,62 1360,62 C1336,62 1326,18 1262,18 C1202,18 1196,86 1168,86 C1140,86 1134,16 1048,16 C986,16 978,56 952,56 C926,56 916,14 832,14 C774,14 764,74 734,74 C704,74 696,20 622,20 C562,20 554,60 526,60 C498,60 490,14 408,14 C346,14 338,78 310,78 C282,78 274,18 194,18 C136,18 128,50 104,50 C80,50 72,14 0,14 Z" fill="#C81422" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand">Aura Gang</p>
+          <p class="footer-tagline">Active offers, guides, and community updates in one place.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="footer-link" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://chat.whatsapp.com/J03gquESyHe4MVMhbOL6Bq?s=cl&p=a&iam=2" class="footer-link" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="terms.html" class="footer-link">Terms</a>
+          <a href="privacy.html" class="footer-link">Privacy</a>
+        </nav>
+      </div>
+
+      <p class="footer-legal">© <span id="currentYear">2026</span> Aura Gang. Always read linked campaign terms before joining.</p>
+    </footer>
+
+  </div>
+
+  <script src="main.js?v=16" defer></script>
+</body>
+</html>
+
+===== FILE: style.css =====
+/* =====================================================
+   AURA GANG — OBSIDIAN LIQUID SPIDEY DESIGN SYSTEM
+   Fluid glass surfaces · Deep obsidian · Crimson signal
+===================================================== */
+
+:root {
+  color-scheme: dark;
+  --void: #070608;
+  --void-deep: #030304;
+  --void-soft: #110d11;
+  --crimson: #c81422;
+  --crimson-deep: #790b13;
+  --crimson-glow: rgba(200, 20, 34, 0.42);
+  --crimson-soft: rgba(200, 20, 34, 0.16);
+  --ink: #fff4ea;
+  --ink-85: rgba(255, 244, 234, 0.85);
+  --ink-68: rgba(255, 244, 234, 0.68);
+  --ink-45: rgba(255, 244, 234, 0.45);
+  --ink-20: rgba(255, 244, 234, 0.2);
+  --ink-12: rgba(255, 244, 234, 0.12);
+  --glass: rgba(255, 244, 234, 0.055);
+  --glass-strong: rgba(255, 244, 234, 0.095);
+  --glass-dark: rgba(9, 7, 10, 0.72);
+  --font-display: "Anton", Impact, system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-xl: 28px;
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--void);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--void);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: fixed;
+  top: 0;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.is-hidden {
+  display: none;
+}
+
+/* =====================================================
+   LIQUID AMBIENT BACKGROUND & RADIAL WEB
+===================================================== */
+.liquid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(121, 11, 19, 0.45), transparent 70%),
+    radial-gradient(ellipse 70% 55% at 88% 82%, rgba(200, 20, 34, 0.22), transparent 68%),
+    var(--void);
+}
+
+.liquid-blob {
+  position: absolute;
+  border-radius: 42% 58% 62% 38% / 44% 38% 62% 56%;
+  filter: blur(72px);
+  opacity: 0.45;
+  will-change: transform;
+  animation: blobDrift 18s ease-in-out infinite alternate;
+}
+
+.liquid-blob-a {
+  width: clamp(280px, 44vw, 560px);
+  height: clamp(280px, 44vw, 560px);
+  top: -120px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(200, 20, 34, 0.6), rgba(121, 11, 19, 0.15) 70%);
+}
+
+.liquid-blob-b {
+  width: clamp(260px, 38vw, 500px);
+  height: clamp(260px, 38vw, 500px);
+  bottom: -140px;
+  right: -90px;
+  background: radial-gradient(circle, rgba(160, 16, 28, 0.52), rgba(7, 6, 8, 0.1) 70%);
+  animation-duration: 23s;
+  animation-direction: alternate-reverse;
+}
+
+.liquid-blob-c {
+  width: clamp(200px, 28vw, 360px);
+  height: clamp(200px, 28vw, 360px);
+  top: 46%;
+  left: 52%;
+  background: radial-gradient(circle, rgba(255, 244, 234, 0.08), transparent 72%);
+  animation-duration: 20s;
+}
+
+@keyframes blobDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(34px, -26px, 0) scale(1.08) rotate(14deg);
+  }
+  100% {
+    transform: translate3d(-24px, 32px, 0) scale(0.95) rotate(-10deg);
+  }
+}
+
+/* Corner decorative webs */
+.web-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.web {
+  position: absolute;
+  width: clamp(170px, 24vw, 300px);
+  height: auto;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  opacity: 0.18;
+}
+
+.web-tl {
+  top: 0;
+  left: 0;
+}
+
+.web-br {
+  right: 0;
+  bottom: 0;
+  transform: rotate(180deg);
+}
+
+.web path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--draw, 0.5));
+}
+
+/* Long Scroll-Linked Vertical Web Strand & Hanging Spider */
+.spider-thread {
+  position: fixed;
+  top: 0;
+  right: max(25px, 3.2vw);
+  z-index: 24;
+  width: 1.5px;
+  height: 100vh;
+  background: linear-gradient(to bottom, rgba(255, 244, 234, 0.25), var(--ink));
+  box-shadow: 0 0 8px rgba(255, 244, 234, 0.35);
+  transform-origin: top center;
+  transform: scaleY(0.05);
+  pointer-events: none;
+}
+
+.hang-spider {
+  position: fixed;
+  top: 0;
+  right: max(7px, calc(3.2vw - 18px));
+  z-index: 25;
+  width: 38px;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(200, 20, 34, 0.45));
+  transform: translateY(36px);
+}
+
+.hang-spider svg {
+  display: block;
+  width: 38px;
+  height: auto;
+}
+
+/* Full-Viewport Web Shooter Canvas Overlay */
+.web-shooter-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+.web-shot-strand {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(255, 244, 234, 0.55));
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: webShootOut 780ms var(--ease-fluid) forwards;
+}
+
+.web-shot-glow {
+  fill: none;
+  stroke: var(--crimson);
+  stroke-linecap: round;
+  opacity: 0.55;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: webShootOut 780ms var(--ease-fluid) forwards;
+}
+
+.web-shot-splat {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: webSplat 780ms var(--ease-fluid) forwards;
+}
+
+@keyframes webShootOut {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0.95;
+  }
+  38% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  75% {
+    stroke-dashoffset: 0;
+    opacity: 0.85;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes webSplat {
+  0%,
+  32% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  46% {
+    opacity: 0.92;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+/* =====================================================
+   PAGE SHELL & FLOATING LIQUID GLASS HEADER
+===================================================== */
+.page-shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1220px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 28px);
+}
+
+.site-header {
+  position: sticky;
+  top: calc(env(safe-area-inset-top) + 12px);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px 8px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-dark);
+  border: 1px solid var(--ink-20);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 234, 0.14),
+    0 16px 40px rgba(0, 0, 0, 0.48);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-height: 40px;
+}
+
+.brand-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--crimson);
+  box-shadow: 0 0 12px var(--crimson);
+  flex-shrink: 0;
+}
+
+.site-nav {
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-68);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 180ms var(--ease-fluid), background-color 180ms var(--ease-fluid);
+}
+
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  color: var(--ink);
+  background: var(--ink-12);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.web-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--crimson-soft);
+  border: 1px solid rgba(200, 20, 34, 0.55);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 180ms var(--ease-fluid), background-color 180ms var(--ease-fluid), box-shadow 180ms var(--ease-fluid);
+}
+
+.web-trigger-btn:hover {
+  background: var(--crimson);
+  box-shadow: 0 0 22px var(--crimson-glow);
+  transform: translateY(-1px);
+}
+
+.web-trigger-btn:active {
+  transform: scale(0.95);
+}
+
+.header-cta {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--void);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 180ms var(--ease-fluid), opacity 180ms var(--ease-fluid);
+}
+
+.header-cta:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.header-hint {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-85);
+  background: var(--ink-12);
+  white-space: nowrap;
+}
+
+/* =====================================================
+   MONUMENTAL HERO (Video 1 + Video 3 composition)
+   Huge wordmark behind spinning 3D web + sweeping light
+===================================================== */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: clamp(500px, 78svh, 720px);
+  padding: 44px 0 36px;
+  overflow: hidden;
+}
+
+.hero-radial-web {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(92vw, 760px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.9;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Sweeping light beam (Video 1 Step 7) */
+.hero-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-sheen::before {
+  content: "";
+  position: absolute;
+  top: -35%;
+  left: -45%;
+  width: 34%;
+  height: 170%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 244, 234, 0.065),
+    rgba(200, 20, 34, 0.11),
+    transparent
+  );
+  transform: rotate(22deg);
+  animation: lightSweep 9s var(--ease-fluid) infinite;
+}
+
+@keyframes lightSweep {
+  0% {
+    transform: translateX(-140%) rotate(22deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  58% {
+    transform: translateX(460%) rotate(22deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(460%) rotate(22deg);
+    opacity: 0;
+  }
+}
+
+.hero-wordmark-stage {
+  position: relative;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+
+.hero-title {
+  grid-area: 1 / 1;
+  font-family: var(--font-display);
+  font-size: clamp(66px, 19vw, 196px);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.96;
+  user-select: none;
+  white-space: nowrap;
+  z-index: 1;
+  text-shadow: 0 18px 60px rgba(0, 0, 0, 0.72);
+}
+
+.hero-canvas-layer {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 2;
+  width: min(86vw, 440px);
+  height: min(86vw, 440px);
+  max-height: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.particle-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+  filter: drop-shadow(0 0 28px rgba(200, 20, 34, 0.32));
+}
+
+.particle-canvas:active {
+  cursor: grabbing;
+}
+
+.hero-meta {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: -6px;
+}
+
+.mode-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-68);
+}
+
+.kicker-sep {
+  color: var(--crimson);
+}
+
+.hero-sub {
+  max-width: 48ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-85);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Fluid Glass & Solid CTAs */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 11px 24px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--void);
+  border: 1px solid var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+  transition: transform 180ms var(--ease-fluid), box-shadow 180ms var(--ease-fluid), opacity 180ms var(--ease-fluid);
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(200, 20, 34, 0.25);
+}
+
+.cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 11px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-strong);
+  color: var(--ink);
+  border: 1px solid var(--ink-20);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 180ms var(--ease-fluid), background-color 180ms var(--ease-fluid), border-color 180ms var(--ease-fluid);
+}
+
+.cta-secondary:hover {
+  transform: translateY(-2px);
+  background: var(--ink-12);
+  border-color: var(--ink-45);
+}
+
+/* =====================================================
+   SWIPING OFFER DECK (Horizontal Snap Carousel)
+===================================================== */
+.offer-section {
+  position: relative;
+  margin-top: 20px;
+  padding-top: 34px;
+  border-top: 1px solid var(--ink-12);
+}
+
+.deck-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 7vw, 52px);
+  font-weight: 400;
+  line-height: 0.96;
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+}
+
+.deck-sub {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--ink-68);
+}
+
+.deck-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.deck-counter {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  color: var(--ink-85);
+  font-variant-numeric: tabular-nums;
+  margin-right: 4px;
+}
+
+.deck-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--glass-strong);
+  border: 1px solid var(--ink-20);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  transition: transform 180ms var(--ease-fluid), background-color 180ms var(--ease-fluid), border-color 180ms var(--ease-fluid);
+}
+
+.deck-arrow:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--void);
+  border-color: var(--ink);
+  transform: scale(1.06);
+}
+
+.deck-arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Horizontal swipe viewport */
+.deck-viewport {
+  position: relative;
+  margin: 0 -18px;
+  padding: 12px 18px 22px;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 18px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+}
+
+.deck-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.deck-viewport.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+.deck-viewport.is-dragging .spidy-card {
+  pointer-events: none;
+}
+
+/* Liquid Glass Rectangular Spidey Card */
+.spidy-card {
+  position: relative;
+  flex: 0 0 86%;
+  max-width: 420px;
+  min-height: 290px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 26px 24px;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background:
+    linear-gradient(155deg, rgba(255, 244, 234, 0.095), rgba(255, 244, 234, 0.025) 55%, rgba(200, 20, 34, 0.1));
+  border: 1px solid var(--ink-20);
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 234, 0.2),
+    0 18px 46px rgba(0, 0, 0, 0.52);
+  color: var(--ink);
+  transform: scale(0.96);
+  opacity: 0.78;
+  transition: transform 320ms var(--ease-fluid), opacity 320ms var(--ease-fluid), border-color 320ms var(--ease-fluid), box-shadow 320ms var(--ease-fluid);
+}
+
+.spidy-card.is-active,
+.spidy-card:hover {
+  transform: scale(1);
+  opacity: 1;
+  border-color: rgba(255, 244, 234, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 234, 0.28),
+    0 24px 60px rgba(0, 0, 0, 0.62),
+    0 0 36px rgba(200, 20, 34, 0.22);
+}
+
+.spidy-card::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20% auto -20%;
+  height: 110px;
+  background: radial-gradient(ellipse at center, rgba(255, 244, 234, 0.14), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card-web {
+  position: absolute;
+  width: 165px;
+  height: 165px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.1;
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card-web-tr {
+  top: 0;
+  right: 0;
+  transform: rotate(90deg);
+}
+
+.card-web-bl {
+  bottom: 0;
+  left: 0;
+  transform: rotate(-90deg);
+}
+
+.spidy-card-top,
+.spidy-card-main,
+.spidy-card-foot {
+  position: relative;
+  z-index: 1;
+}
+
+.spidy-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.spidy-card-num {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: var(--ink-68);
+  font-variant-numeric: tabular-nums;
+}
+
+.spidy-card-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-85);
+}
+
+.spidy-card-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.spidy-card-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 8vw, 42px);
+  font-weight: 400;
+  line-height: 0.96;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.spidy-card-profit {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.spidy-profit-value {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 6.2vw, 34px);
+  font-weight: 400;
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.spidy-profit-sub {
+  font-size: 14px;
+  color: var(--ink-68);
+  font-variant-numeric: tabular-nums;
+}
+
+.spidy-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ink-12);
+}
+
+.spidy-spider svg {
+  display: block;
+  width: 32px;
+  height: auto;
+  opacity: 0.9;
+}
+
+.spidy-card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--void);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 200ms var(--ease-fluid), background-color 200ms var(--ease-fluid), color 200ms var(--ease-fluid);
+}
+
+.spidy-card:hover .spidy-card-btn {
+  background: var(--crimson);
+  color: var(--ink);
+  transform: translateX(2px);
+}
+
+/* Liquid capsule dot progress indicator */
+.deck-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.deck-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  border: 0;
+  padding: 0;
+  background: var(--ink-20);
+  transition: width 280ms var(--ease-fluid), background-color 280ms var(--ease-fluid), box-shadow 280ms var(--ease-fluid);
+}
+
+.deck-dot[aria-current="true"] {
+  width: 28px;
+  background: var(--crimson);
+  box-shadow: 0 0 14px var(--crimson-glow);
+}
+
+/* =====================================================
+   WEB SHOOTERS INTERACTIVE BAR
+===================================================== */
+.shooters-strip {
+  margin-top: 48px;
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  background: var(--glass);
+  border: 1px solid var(--ink-12);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.shooters-copy h2 {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 5vw, 36px);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.shooters-copy p {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--ink-68);
+  max-width: 46ch;
+}
+
+.shooters-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* =====================================================
+   DETAILS / QUICK NOTES
+===================================================== */
+.details-section {
+  margin-top: 56px;
+}
+
+.details-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.details-list li {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: var(--glass);
+  border: 1px solid var(--ink-12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.item-index {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--crimson);
+  font-variant-numeric: tabular-nums;
+}
+
+.item-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.item-desc {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-68);
+}
+
+/* Symbiote Liquid Drip Divider (Video 3) */
+.liquid-drip-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-top: 64px;
+  line-height: 0;
+  overflow: hidden;
+}
+
+.liquid-drip-svg {
+  display: block;
+  width: 100%;
+  height: clamp(54px, 8vw, 96px);
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 0;
+  padding: 36px 0 24px;
+  border-top: 1px solid var(--ink-12);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footer-top {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.footer-tagline {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--ink-68);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-85);
+  white-space: nowrap;
+  transition: color 160ms var(--ease-fluid);
+}
+
+.footer-link:hover {
+  color: var(--crimson);
+}
+
+.footer-legal {
+  font-size: 13px;
+  color: var(--ink-45);
+}
+
+/* =====================================================
+   OFFER DETAIL & LEGAL PAGES (Liquid Glass Redesign)
+===================================================== */
+.offer-page-main,
+.legal-main {
+  padding: 36px 0 24px;
+}
+
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--glass);
+  border: 1px solid var(--ink-20);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-85);
+  margin-bottom: 22px;
+  transition: background-color 180ms var(--ease-fluid), color 180ms var(--ease-fluid);
+}
+
+.legal-back:hover {
+  background: var(--ink-12);
+  color: var(--ink);
+}
+
+.offer-page-head {
+  margin-bottom: 28px;
+}
+
+.offer-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-68);
+}
+
+.legal-title {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 10vw, 76px);
+  font-weight: 400;
+  line-height: 0.96;
+  text-transform: uppercase;
+  text-wrap: balance;
+  margin-bottom: 14px;
+}
+
+.legal-lead {
+  font-size: 16px;
+  line-height: 1.62;
+  color: var(--ink-85);
+  max-width: 60ch;
+}
+
+.offer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.offer-card,
+.legal-section {
+  background: linear-gradient(155deg, rgba(255, 244, 234, 0.075), rgba(255, 244, 234, 0.02));
+  border: 1px solid var(--ink-20);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 234, 0.14),
+    0 20px 48px rgba(0, 0, 0, 0.45);
+  border-radius: var(--radius-xl);
+  padding: 24px 20px;
+}
+
+.offer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.offer-card-solo {
+  max-width: 780px;
+}
+
+.offer-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  padding: 16px 0;
+  border-top: 1px solid var(--ink-12);
+  border-bottom: 1px solid var(--ink-12);
+}
+
+.fact-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fact-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-68);
+}
+
+.fact-value {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.offer-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.offer-steps li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-85);
+}
+
+.offer-step-num {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--crimson);
+  font-variant-numeric: tabular-nums;
+}
+
+.offer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.offer-fineprint {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-68);
+}
+
+.coupon-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.coupon-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  border: 1px dashed rgba(200, 20, 34, 0.65);
+  background: rgba(200, 20, 34, 0.08);
+}
+
+.coupon-code {
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.coupon-copy-btn {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 8px 16px;
+}
+
+.media-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.video-card,
+.proof-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: linear-gradient(155deg, rgba(255, 244, 234, 0.085), rgba(200, 20, 34, 0.08));
+  border: 1px solid var(--ink-20);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+}
+
+.watch-meta {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+.watch-title {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.watch-desc {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-68);
+}
+
+.video-card-player {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--ink-20);
+  background: var(--void-deep);
+}
+
+.proof-img-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.proof-img-wrap {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--ink-20);
+  background: var(--void-deep);
+}
+
+.proof-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.milestone-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.milestone-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--ink-20);
+  background: var(--glass-strong);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.milestone-step-final {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: var(--ink);
+  font-size: 16px;
+  box-shadow: 0 0 24px var(--crimson-glow);
+}
+
+.milestone-note {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink-68);
+}
+
+.legal-article {
+  max-width: 72ch;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.legal-section h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.legal-section p {
+  color: var(--ink-85);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.legal-section p + p {
+  margin-top: 10px;
+}
+
+.legal-section a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-list {
+  margin: 12px 0 0 20px;
+  color: var(--ink-85);
+  line-height: 1.65;
+}
+
+.legal-list li + li {
+  margin-top: 8px;
+}
+
+/* Scroll Reveal */
+.js .details-list li {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 420ms var(--ease-fluid), transform 520ms var(--ease-fluid);
+}
+
+.js .details-list li.seen {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =====================================================
+   DESKTOP & TABLET (≥ 860px)
+===================================================== */
+@media (min-width: 860px) {
+  .page-shell {
+    padding: 18px 40px 44px;
+  }
+
+  .site-header {
+    padding: 8px 10px 8px 22px;
+  }
+
+  .site-nav {
+    display: flex;
+  }
+
+  .header-hint {
+    display: none;
+  }
+
+  .header-cta {
+    display: inline-flex;
+  }
+
+  .hero {
+    min-height: 640px;
+    padding: 36px 0 28px;
+  }
+
+  .hero-canvas-layer {
+    width: 440px;
+    height: 440px;
+    max-height: none;
+  }
+
+  .deck-viewport {
+    margin: 0 -40px;
+    padding: 16px 40px 26px;
+    gap: 22px;
+    scroll-padding-left: 40px;
+  }
+
+  .spidy-card {
+    flex: 0 0 420px;
+    min-height: 310px;
+    padding: 30px;
+  }
+
+  .shooters-strip {
+    flex-direction: row;
+    align-items: center;
+    padding: 28px 34px;
+  }
+
+  .details-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .offer-grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(290px, 0.8fr);
+    gap: 24px;
+  }
+
+  .offer-card {
+    padding: 32px;
+  }
+
+  .offer-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .offer-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .video-card,
+  .proof-card {
+    padding: 24px;
+  }
+
+  .footer-top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .liquid-blob,
+  .hero-sheen::before,
+  .web-shot-strand,
+  .web-shot-glow,
+  .web-shot-splat {
+    animation: none;
+  }
+
+  .js .details-list li,
+  .spidy-card,
+  .deck-dot,
+  .deck-arrow,
+  .cta,
+  .cta-secondary,
+  .web-trigger-btn {
+    transition: none;
+  }
+}
+
+/* ===== v16 design upgrade ===== */
+.liquid-bg, .hero-sheen { display: none; }
+body { background: radial-gradient(90% 55% at 50% 0%, #2a080d, transparent 70%) var(--void); }
+.web-layer { opacity: 0.45; }
+.web-shooter-layer { width: 100%; height: 100%; }
+.hero { min-height: clamp(520px, 86svh, 780px); }
+.hero-sub { max-width: 38ch; margin-inline: auto; font-size: 17px; line-height: 1.6; }
+.web-hint { margin: 8px 0 18px; font-size: 13px; color: var(--ink-68); }
+.cta, .cta-secondary { min-height: 48px; }
+a:focus-visible, button:focus-visible, .deck-viewport:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.spidy-card { transform: none; opacity: 1; background: linear-gradient(160deg, #1d1318, #0e0a0d 70%); backdrop-filter: none; -webkit-backdrop-filter: none; border-color: var(--ink-12); }
+.spidy-card.is-active, .spidy-card:hover { border-color: var(--crimson); }
+.spidy-card-kicker { display: flex; flex-wrap: wrap; gap: 6px; }
+.spidy-card-kicker .kicker-sep { display: none; }
+.spidy-card-kicker span:not(.kicker-sep) { padding: 4px 10px; border-radius: var(--radius-pill); background: var(--glass-strong); }
+.spidy-profit-value { font-family: var(--font-display); font-weight: 400; font-size: 30px; }
+@media (min-width: 860px) {
+  .deck-viewport { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin: 0; padding: 12px 0 22px; overflow: visible; cursor: default; }
+  .spidy-card { max-width: none; }
+  .spidy-card.is-active:not(:hover) { border-color: var(--ink-12); }
+  .spidy-card:hover { transform: translateY(-4px); }
+  .deck-controls, .deck-dots { display: none; }
+}
+
+
+===== FILE: main.js =====
+/* =====================================================
+   AURA GANG — LIQUID WEB SHOOTERS, 3D WEB & SWIPE DECK
+===================================================== */
+
+const TAU = Math.PI * 2;
+const PARTICLE_COUNT = 1350;
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+// 3D spiderweb particle shape
+function webShape(i) {
+  let r;
+  let a;
+  if (i % 2) {
+    const j = (i - 1) / 2;
+    const f = Math.floor(j / 5) / 135;
+    a = f * TAU;
+    r = ((j % 5) + 1) / 5 * (1 - 0.12 * Math.sin(((f * 10) % 1) * Math.PI));
+  } else {
+    a = (((i / 2) % 10) / 10) * TAU;
+    r = Math.floor(i / 20) / 68;
+  }
+  return [r * Math.cos(a), r * Math.sin(a), 0.45 * r * r - 0.2];
+}
+
+document.documentElement.classList.add("js");
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Current copyright year
+const yearEl = document.getElementById("currentYear");
+if (yearEl) {
+  yearEl.textContent = String(new Date().getFullYear());
+}
+
+// Draw corner spiderwebs (page corners & offer card corners)
+document.querySelectorAll(".web, .card-web").forEach((svgEl) => {
+  const angles = [0, 18, 36, 54, 72, 90].map((d) => (d * Math.PI) / 180);
+  const pt = (r, a) => `${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`;
+  const paths = angles.map((a) => `M0 0L${pt(200, a)}`);
+
+  for (let r = 35; r <= 180; r += 29) {
+    const arcs = angles
+      .slice(1)
+      .map((a, idx) => `Q${pt(r * 0.86, (a + angles[idx]) / 2)} ${pt(r, a)}`)
+      .join("");
+    paths.push(`M${pt(r, 0)}${arcs}`);
+  }
+
+  svgEl.innerHTML = paths.map((d) => `<path pathLength="1" d="${d}"/>`).join("");
+});
+
+// Draw full concentric radial web behind hero
+document.querySelectorAll(".hero-radial-web").forEach((svgEl) => {
+  const spokes = 14;
+  const cx = 300;
+  const cy = 300;
+  const maxR = 290;
+  const lines = [];
+
+  for (let s = 0; s < spokes; s += 1) {
+    const a = (s / spokes) * TAU;
+    lines.push(`M${cx} ${cy}L${(cx + Math.cos(a) * maxR).toFixed(1)} ${(cy + Math.sin(a) * maxR).toFixed(1)}`);
+  }
+
+  for (let r = 46; r <= maxR; r += 44) {
+    let d = "";
+    for (let s = 0; s <= spokes; s += 1) {
+      const a = (s / spokes) * TAU;
+      const x = (cx + Math.cos(a) * r).toFixed(1);
+      const y = (cy + Math.sin(a) * r).toFixed(1);
+      if (s === 0) {
+        d += `M${x} ${y}`;
+      } else {
+        const midA = ((s - 0.5) / spokes) * TAU;
+        const cR = r * 0.9;
+        d += `Q${(cx + Math.cos(midA) * cR).toFixed(1)} ${(cy + Math.sin(midA) * cR).toFixed(1)} ${x} ${y}`;
+      }
+    }
+    lines.push(d);
+  }
+
+  svgEl.innerHTML = lines.map((d) => `<path d="${d}"/>`).join("");
+});
+
+// Scroll-reveal observer for tip cards
+const revealObserver =
+  !reducedMotion && "IntersectionObserver" in window
+    ? new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("seen");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      )
+    : null;
+
+document.querySelectorAll(".details-list li").forEach((el) => {
+  if (revealObserver) {
+    revealObserver.observe(el);
+  } else {
+    el.classList.add("seen");
+  }
+});
+
+// Hanging spider & long scroll-linked web strand
+const spiderEl = document.getElementById("hangSpider");
+const threadEl = document.getElementById("spiderThread");
+const webEls = document.querySelectorAll(".web");
+
+let rotationY = 0.5;
+let rotationX = -0.35;
+let canvasDragging = null;
+
+function handleScroll() {
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = maxScroll > 0 ? Math.max(0, Math.min(1, window.scrollY / maxScroll)) : 0;
+
+  if (spiderEl && threadEl) {
+    const dropPx = Math.round(48 + progress * Math.max(80, window.innerHeight - 160));
+    const scaleY = Math.max(0.04, Math.min(1, (dropPx + 6) / Math.max(1, window.innerHeight)));
+    spiderEl.style.transform = `translateY(${dropPx}px)`;
+    threadEl.style.transform = `scaleY(${scaleY.toFixed(4)})`;
+  }
+
+  const drawAmount = reducedMotion ? 1 : 0.45 + 0.55 * progress;
+  webEls.forEach((w) => w.style.setProperty("--draw", drawAmount.toFixed(3)));
+
+  if (!reducedMotion && !canvasDragging) {
+    rotationX = -0.35 + progress * 0.65;
+  }
+}
+
+window.addEventListener("scroll", handleScroll, { passive: true });
+window.addEventListener("resize", handleScroll, { passive: true });
+handleScroll();
+
+// Realtime web shooter: always on, fires from the bottom corner nearest your finger
+(() => {
+  if (reducedMotion) return;
+  const c = document.createElement("canvas");
+  c.className = "web-shooter-layer";
+  c.setAttribute("aria-hidden", "true");
+  document.body.appendChild(c);
+  const g = c.getContext("2d");
+  const webs = new Map();
+  let done = [], frame = null;
+
+  const size = () => {
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    c.width = innerWidth * d;
+    c.height = innerHeight * d;
+    g.setTransform(d, 0, 0, d, 0, 0);
+  };
+  addEventListener("resize", size);
+  size();
+
+  function start(id, x, y) {
+    end(id);
+    const sx = x < innerWidth / 2 ? 0 : innerWidth;
+    webs.set(id, { sx, sy: innerHeight, x, y, tx: x, ty: y, vx: 0, vy: 0, born: performance.now() });
+    frame ||= requestAnimationFrame(draw);
+  }
+  function move(id, x, y) {
+    const w = webs.get(id);
+    if (w) { w.tx = x; w.ty = y; }
+  }
+  function end(id) {
+    const w = webs.get(id);
+    if (!w) return;
+    webs.delete(id);
+    w.released = performance.now();
+    done.push(w);
+  }
+
+  function strand(w, now) {
+    w.vx = (w.vx + (w.tx - w.x) * 0.22) * 0.68;
+    w.vy = (w.vy + (w.ty - w.y) * 0.22) * 0.68;
+    w.x += w.vx;
+    w.y += w.vy;
+    const p = Math.min(1, (now - w.born) / 130);
+    const fade = w.released ? Math.max(0, 1 - (now - w.released) / 420) : 1;
+    const ex = w.sx + (w.x - w.sx) * p;
+    const ey = w.sy + (w.y - w.sy) * p;
+    const sag = 24 + (1 - fade) * 140;
+    const mx = (w.sx + ex) / 2 - w.vx * 3;
+    const my = (w.sy + ey) / 2 + sag - w.vy * 3;
+
+    g.globalAlpha = fade;
+    g.strokeStyle = "#fff4ea";
+    g.shadowColor = "#c81422";
+    g.shadowBlur = 10;
+    for (const [off, width] of [[0, 2.4], [9, 0.8], [-9, 0.8]]) {
+      g.lineWidth = width;
+      g.beginPath();
+      g.moveTo(w.sx, w.sy);
+      g.quadraticCurveTo(mx + off, my + off, ex, ey);
+      g.stroke();
+    }
+    if (p === 1) {
+      g.lineWidth = 1.1;
+      for (let k = 0; k < 8; k += 1) {
+        const a = (k / 8) * TAU, n = a + TAU / 8;
+        g.beginPath();
+        g.moveTo(ex, ey);
+        g.lineTo(ex + Math.cos(a) * 34, ey + Math.sin(a) * 34);
+        for (const r of [13, 25]) {
+          g.moveTo(ex + Math.cos(a) * r, ey + Math.sin(a) * r);
+          g.lineTo(ex + Math.cos(n) * r, ey + Math.sin(n) * r);
+        }
+        g.stroke();
+      }
+    }
+    return fade > 0;
+  }
+
+  function draw(now) {
+    g.clearRect(0, 0, innerWidth, innerHeight);
+    webs.forEach((w) => strand(w, now));
+    done = done.filter((w) => strand(w, now));
+    frame = webs.size || done.length ? requestAnimationFrame(draw) : null;
+  }
+
+  // Touch events keep tracking while the page scrolls
+  const touches = (fn) => (e) => [...e.changedTouches].forEach((t) => fn(t.identifier, t.clientX, t.clientY));
+  const opts = { passive: true };
+  addEventListener("touchstart", touches(start), opts);
+  addEventListener("touchmove", touches(move), opts);
+  addEventListener("touchend", touches(end), opts);
+  addEventListener("touchcancel", touches(end), opts);
+  addEventListener("pointerdown", (e) => e.pointerType !== "touch" && e.button === 0 && start("mouse", e.clientX, e.clientY));
+  addEventListener("pointermove", (e) => e.pointerType !== "touch" && move("mouse", e.clientX, e.clientY));
+  for (const n of ["pointerup", "pointercancel", "blur", "dragstart"]) addEventListener(n, () => end("mouse"));
+})();
+
+// Interactive 3D particle spiderweb (home page)
+const canvas = document.getElementById("particleCanvas");
+const ctx = canvas ? canvas.getContext("2d") : null;
+
+if (canvas && ctx) {
+  const particles = Array.from({ length: PARTICLE_COUNT }, (_, i) => webShape(i));
+  let width = 0;
+  let height = 0;
+
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    if (!width || !height) return;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function renderFrame() {
+    if (!width || !height) return;
+    ctx.clearRect(0, 0, width, height);
+
+    const cosY = Math.cos(rotationY);
+    const sinY = Math.sin(rotationY);
+    const cosX = Math.cos(rotationX);
+    const sinX = Math.sin(rotationX);
+    const scale = Math.min(width, height) * 0.44;
+
+    const projected = new Array(PARTICLE_COUNT);
+    for (let i = 0; i < PARTICLE_COUNT; i += 1) {
+      const p = particles[i];
+      const rx = p[0] * cosY + p[2] * sinY;
+      const rz = -p[0] * sinY + p[2] * cosY;
+      const ry = p[1] * cosX - rz * sinX;
+      const depthZ = p[1] * sinX + rz * cosX;
+      projected[i] = [rx, ry, depthZ];
+    }
+
+    projected.sort((a, b) => a[2] - b[2]);
+
+    const halfW = width / 2;
+    const halfH = height / 2;
+    for (let i = 0; i < PARTICLE_COUNT; i += 1) {
+      const [x, y, z] = projected[i];
+      const persp = 3 / (3 - z);
+      const depth = Math.max(0, Math.min(1, (z + 1.1) / 2.2));
+      const radius = (0.7 + 1.9 * depth) * persp * 0.86;
+
+      // Subtle crimson tint on deepest back particles, crisp chalk white on front
+      const isBackAccent = i % 9 === 0 && depth < 0.48;
+      ctx.fillStyle = isBackAccent
+        ? `rgba(200, 20, 34, ${(0.35 + 0.5 * depth).toFixed(3)})`
+        : `rgba(255, 244, 234, ${(0.18 + 0.82 * depth).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(halfW + x * scale * persp, halfH + y * scale * persp, radius, 0, TAU);
+      ctx.fill();
+    }
+  }
+
+  function animate() {
+    if (!canvasDragging && !reducedMotion) {
+      rotationY += 0.0052;
+    }
+    renderFrame();
+    if (!reducedMotion) {
+      window.requestAnimationFrame(animate);
+    }
+  }
+
+  canvas.addEventListener("pointerdown", (e) => {
+    canvasDragging = [e.clientX, e.clientY];
+    canvas.setPointerCapture(e.pointerId);
+  });
+
+  canvas.addEventListener("pointermove", (e) => {
+    if (!canvasDragging) return;
+    rotationY += (e.clientX - canvasDragging[0]) * 0.01;
+    rotationX -= (e.clientY - canvasDragging[1]) * 0.01;
+    canvasDragging = [e.clientX, e.clientY];
+    if (reducedMotion) renderFrame();
+  });
+
+  const stopCanvasDrag = () => {
+    canvasDragging = null;
+  };
+  canvas.addEventListener("pointerup", stopCanvasDrag);
+  canvas.addEventListener("pointercancel", stopCanvasDrag);
+
+  window.addEventListener("resize", () => {
+    resizeCanvas();
+    if (reducedMotion) renderFrame();
+  });
+
+  resizeCanvas();
+  renderFrame();
+  animate();
+}
+
+// Horizontal Swiping Offer Deck
+const deckViewport = document.getElementById("deckViewport");
+const deckCards = deckViewport ? Array.from(deckViewport.querySelectorAll(".spidy-card")) : [];
+const deckPrevBtn = document.getElementById("deckPrev");
+const deckNextBtn = document.getElementById("deckNext");
+const deckCounterEl = document.getElementById("deckCounter");
+const deckDotsEl = document.getElementById("deckDots");
+
+if (deckViewport && deckCards.length) {
+  let activeIndex = 0;
+
+  // Build liquid capsule indicator dots
+  const dotButtons = deckCards.map((card, idx) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "deck-dot";
+    dot.setAttribute("aria-label", `Show offer ${idx + 1}`);
+    dot.setAttribute("aria-current", String(idx === 0));
+    dot.addEventListener("click", () => {
+      goToCard(idx);
+    });
+    if (deckDotsEl) deckDotsEl.appendChild(dot);
+    return dot;
+  });
+
+  function updateDeckUI(idx) {
+    activeIndex = Math.max(0, Math.min(deckCards.length - 1, idx));
+
+    deckCards.forEach((card, i) => {
+      card.classList.toggle("is-active", i === activeIndex);
+    });
+
+    dotButtons.forEach((dot, i) => {
+      dot.setAttribute("aria-current", String(i === activeIndex));
+    });
+
+    if (deckCounterEl) {
+      deckCounterEl.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(deckCards.length).padStart(2, "0")}`;
+    }
+
+    if (deckPrevBtn) deckPrevBtn.disabled = activeIndex === 0;
+    if (deckNextBtn) deckNextBtn.disabled = activeIndex === deckCards.length - 1;
+  }
+
+  function goToCard(idx) {
+    const clamped = Math.max(0, Math.min(deckCards.length - 1, idx));
+    const targetCard = deckCards[clamped];
+    if (!targetCard) return;
+
+    const padLeft = parseFloat(window.getComputedStyle(deckViewport).paddingLeft) || 18;
+    deckViewport.scrollTo({
+      left: Math.max(0, targetCard.offsetLeft - padLeft),
+      behavior: reducedMotion ? "auto" : "smooth",
+    });
+
+    updateDeckUI(clamped);
+  }
+
+  // Track active card smoothly during native swipe or scroll
+  let scrollRaf = null;
+  deckViewport.addEventListener(
+    "scroll",
+    () => {
+      if (scrollRaf) return;
+      scrollRaf = window.requestAnimationFrame(() => {
+        scrollRaf = null;
+        const padLeft = parseFloat(window.getComputedStyle(deckViewport).paddingLeft) || 18;
+        const targetX = deckViewport.scrollLeft + padLeft;
+        let closestIdx = 0;
+        let minDist = Infinity;
+
+        deckCards.forEach((card, i) => {
+          const dist = Math.abs(card.offsetLeft - targetX);
+          if (dist < minDist) {
+            minDist = dist;
+            closestIdx = i;
+          }
+        });
+        updateDeckUI(closestIdx);
+      });
+    },
+    { passive: true }
+  );
+
+  // Desktop mouse drag-to-swipe without accidentally opening links
+  let pointerDown = false;
+  let startX = 0;
+  let startScrollLeft = 0;
+  let dragDistance = 0;
+
+  deckViewport.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse") return;
+    pointerDown = true;
+    startX = e.clientX;
+    startScrollLeft = deckViewport.scrollLeft;
+    dragDistance = 0;
+    deckViewport.classList.add("is-dragging");
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    if (!pointerDown) return;
+    const dx = e.clientX - startX;
+    dragDistance = Math.max(dragDistance, Math.abs(dx));
+    deckViewport.scrollLeft = startScrollLeft - dx;
+  });
+
+  window.addEventListener("pointerup", () => {
+    if (!pointerDown) return;
+    pointerDown = false;
+    deckViewport.classList.remove("is-dragging");
+  });
+
+  deckViewport.addEventListener("click", (e) => {
+    if (dragDistance > 8) {
+      e.preventDefault();
+      e.stopPropagation();
+      dragDistance = 0;
+    }
+  });
+
+  deckPrevBtn?.addEventListener("click", () => goToCard(activeIndex - 1));
+  deckNextBtn?.addEventListener("click", () => goToCard(activeIndex + 1));
+
+  deckViewport.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      goToCard(activeIndex + 1);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      goToCard(activeIndex - 1);
+    }
+  });
+
+  updateDeckUI(0);
+}
+
+// One-tap coupon / invite code copy buttons
+document.querySelectorAll("[data-copy-code]").forEach((btn) => {
+  const defaultLabel = btn.textContent;
+  let resetTimer = null;
+
+  btn.addEventListener("click", async () => {
+    const code = btn.dataset.copyCode || "";
+    if (!code) return;
+
+    let copied = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(code);
+        copied = true;
+      }
+    } catch {
+      // Fall through to legacy copy
+    }
+
+    if (!copied) {
+      try {
+        const input = document.createElement("textarea");
+        input.value = code;
+        input.setAttribute("readonly", "");
+        input.className = "sr-only";
+        document.body.appendChild(input);
+        input.select();
+        copied = document.execCommand("copy");
+        document.body.removeChild(input);
+      } catch {
+        copied = false;
+      }
+    }
+
+    btn.textContent = copied ? "Copied!" : code;
+    if (resetTimer) clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      btn.textContent = defaultLabel;
+    }, 2200);
+  });
+});
+
+// Register service worker
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {
+      // Silent fallback when offline or restricted
+    });
+  });
+}
+
+===== FILE: bhim.html =====
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>BHIM Milestone Cashback Offer | Aura Gang</title>
+
+  <meta name="description" content="Complete 8 UPI transactions of ₹21 each on eligible BHIM accounts to unlock flat ₹30 or ₹20 cashback plus extra offer rewards.">
+  <meta name="theme-color" content="#070608">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=16">
+</head>
+<body id="top">
+
+  <div class="liquid-bg" aria-hidden="true">
+    <div class="liquid-blob liquid-blob-a"></div>
+    <div class="liquid-blob liquid-blob-b"></div>
+    <div class="liquid-blob liquid-blob-c"></div>
+  </div>
+
+<div class="web-layer" aria-hidden="true">
+    <svg class="web web-tl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+    <svg class="web web-br" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  </div>
+
+  <div class="spider-thread" id="spiderThread" aria-hidden="true"></div>
+  <div class="hang-spider" id="hangSpider" aria-hidden="true">
+    <svg viewBox="0 0 60 50" aria-hidden="true">
+      <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+      <circle cx="25" cy="27" r="4" fill="#C81422"/>
+      <circle cx="35" cy="27" r="4" fill="#C81422"/>
+    </svg>
+  </div>
+
+  <div class="page-shell">
+
+    <header class="site-header">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Aura Gang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html#offers" class="nav-link">Offers</a>
+        <a href="terms.html" class="nav-link">Terms</a>
+        <a href="privacy.html" class="nav-link">Privacy</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html" class="header-hint">Home</a>
+        <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="header-cta" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </header>
+
+    <main class="offer-page-main">
+      <a href="index.html#offers" class="legal-back">← Back to all offers</a>
+
+      <div class="offer-page-head">
+        <p class="offer-kicker">
+          <span>BHIM App</span>
+          <span class="kicker-sep" aria-hidden="true">·</span>
+          <span>Cashback</span>
+          <span class="kicker-sep" aria-hidden="true">·</span>
+          <span>UPI</span>
+          <span class="kicker-sep" aria-hidden="true">·</span>
+          <span>App</span>
+        </p>
+        <h1 class="legal-title">BHIM Milestone Rewards</h1>
+        <p class="legal-lead">
+          Complete 8 eligible UPI payments of ₹21 each on your BHIM account to unlock flat ₹30 or ₹20 milestone cashback, depending on the banner shown in your app.
+        </p>
+      </div>
+
+      <div class="offer-grid">
+        <article class="offer-card">
+          <div class="offer-facts" aria-label="Offer summary">
+            <div class="fact-cell">
+              <span class="fact-label">Cashback</span>
+              <span class="fact-value">₹30 / ₹20</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">Transactions</span>
+              <span class="fact-value">8 txns</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">Each txn</span>
+              <span class="fact-value">₹21</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">Platform</span>
+              <span class="fact-value">BHIM</span>
+            </div>
+          </div>
+
+          <ol class="offer-steps">
+            <li>
+              <span class="offer-step-num">01</span>
+              <span>Open the <strong>BHIM App</strong> and check the home screen for the <strong>Milestone Rewards</strong> banner showing flat <strong>₹30</strong> or <strong>₹20</strong> after 8 transactions.</span>
+            </li>
+            <li>
+              <span class="offer-step-num">02</span>
+              <span>Send <strong>₹21</strong> to any eligible UPI ID or scan and pay any merchant QR code.</span>
+            </li>
+            <li>
+              <span class="offer-step-num">03</span>
+              <span>Repeat until the progress bar reaches <strong>8/8 completed</strong> before the countdown timer ends (5 days shown in the sample banners).</span>
+            </li>
+            <li>
+              <span class="offer-step-num">04</span>
+              <span>Once Milestone 8 unlocks, check the <strong>Cashback</strong> tab or your linked bank account for the flat <strong>₹30 or ₹20</strong> reward plus any extra offer cashback.</span>
+            </li>
+          </ol>
+
+          <div class="offer-actions">
+            <a href="index.html#offers" class="cta">All active offers</a>
+            <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="cta-secondary" target="_blank" rel="noopener noreferrer">More updates on Telegram</a>
+          </div>
+
+          <p class="offer-fineprint">
+            Account-specific milestone offer — reward amount (₹30 or ₹20 flat, plus extra offers such as ₹4, ₹5, ₹6, ₹7, ₹10, ₹15, ₹21, or ₹50 mentioned for select accounts) and validity window vary per BHIM account. Always verify the banner inside your app before paying.
+          </p>
+        </article>
+
+        <aside class="proof-card" aria-labelledby="bhimMilestoneTitle">
+          <div>
+            <p class="watch-meta">Milestone breakdown</p>
+            <h2 class="watch-title" id="bhimMilestoneTitle">8-step reward</h2>
+            <p class="watch-desc">Complete 8 UPI transfers or merchant QR payments of ₹21 each while the banner is active.</p>
+          </div>
+
+          <div class="milestone-grid" aria-label="8 transaction milestone steps">
+            <span class="milestone-step">1</span>
+            <span class="milestone-step">2</span>
+            <span class="milestone-step">3</span>
+            <span class="milestone-step">4</span>
+            <span class="milestone-step">5</span>
+            <span class="milestone-step">6</span>
+            <span class="milestone-step">7</span>
+            <span class="milestone-step milestone-step-final">8 · ₹</span>
+          </div>
+
+          <p class="milestone-note">Extra cashback varies by account: ₹4 / ₹5 / ₹6 / ₹7 / ₹10 / ₹15 / ₹21 / ₹50.</p>
+        </aside>
+      </div>
+    </main>
+
+    <div class="liquid-drip-wrap" aria-hidden="true">
+      <svg class="liquid-drip-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,0 L1440,0 L1440,34 C1380,34 1372,88 1344,88 C1316,88 1310,36 1254,36 C1190,36 1184,112 1152,112 C1120,112 1112,32 1038,32 C972,32 968,78 938,78 C908,78 898,28 824,28 C762,28 756,104 720,104 C684,104 676,34 612,34 C548,34 542,84 510,84 C478,84 470,30 398,30 C332,30 326,110 294,110 C262,110 256,36 184,36 C126,36 118,74 88,74 C58,74 50,30 0,30 Z" fill="#790B13" opacity="0.52"/>
+        <path d="M0,0 L1440,0 L1440,18 C1392,18 1384,62 1360,62 C1336,62 1326,18 1262,18 C1202,18 1196,86 1168,86 C1140,86 1134,16 1048,16 C986,16 978,56 952,56 C926,56 916,14 832,14 C774,14 764,74 734,74 C704,74 696,20 622,20 C562,20 554,60 526,60 C498,60 490,14 408,14 C346,14 338,78 310,78 C282,78 274,18 194,18 C136,18 128,50 104,50 C80,50 72,14 0,14 Z" fill="#C81422" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand">Aura Gang</p>
+          <p class="footer-tagline">Active offers, guides, and community updates in one place.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="footer-link" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://chat.whatsapp.com/J03gquESyHe4MVMhbOL6Bq?s=cl&p=a&iam=2" class="footer-link" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="terms.html" class="footer-link">Terms</a>
+          <a href="privacy.html" class="footer-link">Privacy</a>
+        </nav>
+      </div>
+
+      <p class="footer-legal">© <span id="currentYear">2026</span> Aura Gang. Always read linked campaign terms before joining.</p>
+    </footer>
+  </div>
+
+  <script src="main.js?v=16" defer></script>
+</body>
+</html>
+
+
+===== FILE: lazypay.html =====
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>LazyPay ₹10 Amazon Gift Card Offer | Aura Gang</title>
+
+  <meta name="description" content="Get a ₹10 Amazon Pay Gift Card at 50% off (₹5) inside the LazyPay App gift card section. Account-specific deal powered by Hubble.">
+  <meta name="theme-color" content="#070608">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=16">
+</head>
+<body id="top">
+
+  <div class="liquid-bg" aria-hidden="true">
+    <div class="liquid-blob liquid-blob-a"></div>
+    <div class="liquid-blob liquid-blob-b"></div>
+    <div class="liquid-blob liquid-blob-c"></div>
+  </div>
+
+<div class="web-layer" aria-hidden="true">
+    <svg class="web web-tl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+    <svg class="web web-br" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  </div>
+
+  <div class="spider-thread" id="spiderThread" aria-hidden="true"></div>
+  <div class="hang-spider" id="hangSpider" aria-hidden="true">
+    <svg viewBox="0 0 60 50" aria-hidden="true">
+      <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+      <circle cx="25" cy="27" r="4" fill="#C81422"/>
+      <circle cx="35" cy="27" r="4" fill="#C81422"/>
+    </svg>
+  </div>
+
+  <div class="page-shell">
+
+    <header class="site-header">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Aura Gang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html#offers" class="nav-link">Offers</a>
+        <a href="terms.html" class="nav-link">Terms</a>
+        <a href="privacy.html" class="nav-link">Privacy</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html" class="header-hint">Home</a>
+        <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="header-cta" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </header>
+
+    <main class="offer-page-main">
+      <a href="index.html#offers" class="legal-back">← Back to all offers</a>
+
+      <div class="offer-page-head">
+        <p class="offer-kicker">
+          <span>LazyPay App</span>
+          <span class="kicker-sep" aria-hidden="true">·</span>
+          <span>Gift Voucher</span>
+          <span class="kicker-sep" aria-hidden="true">·</span>
+          <span>Paid Loot</span>
+        </p>
+        <h1 class="legal-title">LazyPay ₹10 Amazon Gift Card</h1>
+        <p class="legal-lead">
+          Buy a ₹10 Amazon Pay Gift Card at a flat 50% discount (₹5) inside the LazyPay App gift card section, powered by Hubble.
+        </p>
+      </div>
+
+      <div class="offer-grid">
+        <article class="offer-card">
+          <div class="offer-facts" aria-label="Offer summary">
+            <div class="fact-cell">
+              <span class="fact-label">Gift card</span>
+              <span class="fact-value">₹10</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">You pay</span>
+              <span class="fact-value">₹5</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">Discount</span>
+              <span class="fact-value">50% off</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">Platform</span>
+              <span class="fact-value">LazyPay</span>
+            </div>
+          </div>
+
+          <ol class="offer-steps">
+            <li>
+              <span class="offer-step-num">01</span>
+              <span>Open or install the <strong>LazyPay App</strong> and sign in with your eligible account.</span>
+            </li>
+            <li>
+              <span class="offer-step-num">02</span>
+              <span>Go to the <strong>Gift Card</strong> option (powered by Hubble) and look for the <strong>Deal of the Day: Amazon Pay ₹10 — 50% off</strong> banner.</span>
+            </li>
+            <li>
+              <span class="offer-step-num">03</span>
+              <span>Enter <strong>₹10</strong> as the gift card amount and proceed. An instant <strong>₹5 discount</strong> applies automatically.</span>
+            </li>
+            <li>
+              <span class="offer-step-num">04</span>
+              <span>Complete the checkout payment shown in your app (₹5, or confirm the exact payable amount shown on screen) to receive your <strong>₹10 Amazon Pay Gift Card</strong> instantly.</span>
+            </li>
+          </ol>
+
+          <div class="offer-actions">
+            <a href="https://play.google.com/store/apps/details?id=com.citrus.citruspay" class="cta" target="_blank" rel="noopener noreferrer">Open LazyPay App</a>
+            <a href="index.html#offers" class="cta-secondary">All active offers</a>
+          </div>
+
+          <p class="offer-fineprint">
+            Account-specific exclusive deal — availability, countdown timer, and final payable amount depend on your LazyPay account. Always check the gift card terms and redemption steps inside the app before paying.
+          </p>
+        </article>
+
+        <aside class="proof-card" aria-labelledby="lazyPayPreviewTitle">
+          <div>
+            <p class="watch-meta">LazyPay App screenshots</p>
+            <h2 class="watch-title" id="lazyPayPreviewTitle">Offer banners</h2>
+            <p class="watch-desc">Look for the Deal of the Day or Exclusive Unlocked Amazon Pay ₹10 card at 50% off (₹5).</p>
+          </div>
+
+          <div class="proof-img-stack">
+            <div class="proof-img-wrap">
+              <img
+                src="/assets/aistudio/IMG_20261229_024540_082_69409387.jpg"
+                alt="LazyPay exclusive screen showing flat 50% off Amazon Pay ₹10 gift card available for ₹5 with Avail now button"
+                class="proof-img"
+                referrerpolicy="no-referrer"
+              >
+            </div>
+            <div class="proof-img-wrap">
+              <img
+                src="/assets/aistudio/IMG_20261229_024540_318_024af5c0.jpg"
+                alt="LazyPay Deal of the Day screen showing Amazon Pay ₹10 gift card at 50% off powered by Hubble"
+                class="proof-img"
+                referrerpolicy="no-referrer"
+              >
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <div class="liquid-drip-wrap" aria-hidden="true">
+      <svg class="liquid-drip-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,0 L1440,0 L1440,34 C1380,34 1372,88 1344,88 C1316,88 1310,36 1254,36 C1190,36 1184,112 1152,112 C1120,112 1112,32 1038,32 C972,32 968,78 938,78 C908,78 898,28 824,28 C762,28 756,104 720,104 C684,104 676,34 612,34 C548,34 542,84 510,84 C478,84 470,30 398,30 C332,30 326,110 294,110 C262,110 256,36 184,36 C126,36 118,74 88,74 C58,74 50,30 0,30 Z" fill="#790B13" opacity="0.52"/>
+        <path d="M0,0 L1440,0 L1440,18 C1392,18 1384,62 1360,62 C1336,62 1326,18 1262,18 C1202,18 1196,86 1168,86 C1140,86 1134,16 1048,16 C986,16 978,56 952,56 C926,56 916,14 832,14 C774,14 764,74 734,74 C704,74 696,20 622,20 C562,20 554,60 526,60 C498,60 490,14 408,14 C346,14 338,78 310,78 C282,78 274,18 194,18 C136,18 128,50 104,50 C80,50 72,14 0,14 Z" fill="#C81422" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand">Aura Gang</p>
+          <p class="footer-tagline">Campaigns, releases, and community updates in one place.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="footer-link" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://chat.whatsapp.com/J03gquESyHe4MVMhbOL6Bq?s=cl&p=a&iam=2" class="footer-link" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="terms.html" class="footer-link">Terms</a>
+          <a href="privacy.html" class="footer-link">Privacy</a>
+        </nav>
+      </div>
+
+      <p class="footer-legal">© <span id="currentYear">2026</span> Aura Gang. Always read linked campaign terms before joining.</p>
+    </footer>
+  </div>
+
+  <script src="main.js?v=16" defer></script>
+</body>
+</html>
+
+
+===== FILE: offer.html =====
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Amazon Voucher Offer | Aura Gang</title>
+
+  <meta name="description" content="Get a ₹50 Amazon Gift Voucher at ₹25 on selected accounts. Step-by-step instructions and video walkthrough.">
+  <meta name="theme-color" content="#070608">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=16">
+</head>
+<body id="top">
+
+  <div class="liquid-bg" aria-hidden="true">
+    <div class="liquid-blob liquid-blob-a"></div>
+    <div class="liquid-blob liquid-blob-b"></div>
+    <div class="liquid-blob liquid-blob-c"></div>
+  </div>
+
+<div class="web-layer" aria-hidden="true">
+    <svg class="web web-tl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+    <svg class="web web-br" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  </div>
+
+  <div class="spider-thread" id="spiderThread" aria-hidden="true"></div>
+  <div class="hang-spider" id="hangSpider" aria-hidden="true">
+    <svg viewBox="0 0 60 50" aria-hidden="true">
+      <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+      <circle cx="25" cy="27" r="4" fill="#C81422"/>
+      <circle cx="35" cy="27" r="4" fill="#C81422"/>
+    </svg>
+  </div>
+
+  <div class="page-shell">
+
+    <header class="site-header">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Aura Gang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html#offers" class="nav-link">Offers</a>
+        <a href="terms.html" class="nav-link">Terms</a>
+        <a href="privacy.html" class="nav-link">Privacy</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html" class="header-hint">Home</a>
+        <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="header-cta" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </header>
+
+    <main class="offer-page-main">
+      <a href="index.html#offers" class="legal-back">← Back to all offers</a>
+
+      <div class="offer-page-head">
+        <p class="offer-kicker">
+          <span>Amazon Pay Gift Card</span>
+          <span class="kicker-sep" aria-hidden="true">·</span>
+          <span>Selected accounts only</span>
+        </p>
+        <h1 class="legal-title">₹50 Amazon Gift Voucher at ₹25</h1>
+        <p class="legal-lead">
+          Collect the offer first, then buy an Amazon Pay Shopping eGift Card worth ₹50 or above to get ₹25 cashback back in your Amazon Pay balance.
+        </p>
+      </div>
+
+      <div class="offer-grid">
+        <article class="offer-card">
+          <div class="offer-facts" aria-label="Offer summary">
+            <div class="fact-cell">
+              <span class="fact-label">You pay</span>
+              <span class="fact-value">₹50</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">Cashback</span>
+              <span class="fact-value">₹25</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">Net profit</span>
+              <span class="fact-value">₹25</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">Offer window</span>
+              <span class="fact-value">Till 31 Dec</span>
+            </div>
+          </div>
+
+          <ol class="offer-steps">
+            <li>
+              <span class="offer-step-num">01</span>
+              <span>Tap <strong>Collect Offer</strong> and claim the reward banner on Amazon Rewards if your account is eligible.</span>
+            </li>
+            <li>
+              <span class="offer-step-num">02</span>
+              <span>Tap <strong>Buy Here</strong>, choose the ₹50 Amazon Pay Digital Gift Card, confirm the ₹25 cashback banner, and pay ₹50.</span>
+            </li>
+            <li>
+              <span class="offer-step-num">03</span>
+              <span>On the confirmation screen, check your ₹25 cashback reward and tap <strong>Share Link</strong> to send the gift card link to yourself.</span>
+            </li>
+            <li>
+              <span class="offer-step-num">04</span>
+              <span>Open your shared link and tap <strong>Add to my Account</strong> to credit the ₹50 gift voucher to your Amazon Pay balance.</span>
+            </li>
+          </ol>
+
+          <div class="offer-actions">
+            <a href="https://link.amazon/B0aXiaq3C" class="cta" target="_blank" rel="noopener noreferrer">Collect Offer</a>
+            <a href="https://link.amazon/B08C2JjWn" class="cta-secondary" target="_blank" rel="noopener noreferrer">Buy Here</a>
+          </div>
+
+          <p class="offer-fineprint">
+            Selected accounts only — check yours on the Amazon Rewards page before paying. Offer validity shown in the walkthrough: 19 Dec 2026 to 31 Dec 2026 (11:59 PM). Cashback terms state credit within 24 hours.
+          </p>
+        </article>
+
+        <aside class="video-card" aria-labelledby="videoGuideTitle">
+          <div>
+            <p class="watch-meta">Video guide · 0:48</p>
+            <h2 class="watch-title" id="videoGuideTitle">Watch how to do</h2>
+            <p class="watch-desc">Screen recording covering collect, checkout, cashback, and voucher redeem steps.</p>
+          </div>
+
+          <video class="video-card-player" src="/assets/aistudio/1798481953325_c421e09d.mp4" controls playsinline preload="metadata"></video>
+        </aside>
+      </div>
+    </main>
+
+    <div class="liquid-drip-wrap" aria-hidden="true">
+      <svg class="liquid-drip-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,0 L1440,0 L1440,34 C1380,34 1372,88 1344,88 C1316,88 1310,36 1254,36 C1190,36 1184,112 1152,112 C1120,112 1112,32 1038,32 C972,32 968,78 938,78 C908,78 898,28 824,28 C762,28 756,104 720,104 C684,104 676,34 612,34 C548,34 542,84 510,84 C478,84 470,30 398,30 C332,30 326,110 294,110 C262,110 256,36 184,36 C126,36 118,74 88,74 C58,74 50,30 0,30 Z" fill="#790B13" opacity="0.52"/>
+        <path d="M0,0 L1440,0 L1440,18 C1392,18 1384,62 1360,62 C1336,62 1326,18 1262,18 C1202,18 1196,86 1168,86 C1140,86 1134,16 1048,16 C986,16 978,56 952,56 C926,56 916,14 832,14 C774,14 764,74 734,74 C704,74 696,20 622,20 C562,20 554,60 526,60 C498,60 490,14 408,14 C346,14 338,78 310,78 C282,78 274,18 194,18 C136,18 128,50 104,50 C80,50 72,14 0,14 Z" fill="#C81422" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand">Aura Gang</p>
+          <p class="footer-tagline">Campaigns, releases, and community updates in one place.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="footer-link" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://chat.whatsapp.com/J03gquESyHe4MVMhbOL6Bq?s=cl&p=a&iam=2" class="footer-link" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="terms.html" class="footer-link">Terms</a>
+          <a href="privacy.html" class="footer-link">Privacy</a>
+        </nav>
+      </div>
+
+      <p class="footer-legal">© <span id="currentYear">2026</span> Aura Gang. Always read linked campaign terms before joining.</p>
+    </footer>
+  </div>
+
+  <script src="main.js?v=16" defer></script>
+</body>
+</html>
+
+
+===== FILE: paytm.html =====
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Paytm Data Recharge Offer | Aura Gang</title>
+
+  <meta name="description" content="Paytm ₹1 data recharge promo codes: Vi 1GB (VIDATA on ₹22 pack), Airtel 1GB (AIRDATA on ₹22 pack), and BSNL 2GB (BSNLDATA on ₹19 pack).">
+  <meta name="theme-color" content="#070608">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=16">
+</head>
+<body id="top">
+
+  <div class="liquid-bg" aria-hidden="true">
+    <div class="liquid-blob liquid-blob-a"></div>
+    <div class="liquid-blob liquid-blob-b"></div>
+    <div class="liquid-blob liquid-blob-c"></div>
+  </div>
+
+<div class="web-layer" aria-hidden="true">
+    <svg class="web web-tl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+    <svg class="web web-br" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  </div>
+
+  <div class="spider-thread" id="spiderThread" aria-hidden="true"></div>
+  <div class="hang-spider" id="hangSpider" aria-hidden="true">
+    <svg viewBox="0 0 60 50" aria-hidden="true">
+      <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+      <circle cx="25" cy="27" r="4" fill="#C81422"/>
+      <circle cx="35" cy="27" r="4" fill="#C81422"/>
+    </svg>
+  </div>
+
+  <div class="page-shell">
+
+    <header class="site-header">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Aura Gang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html#offers" class="nav-link">Offers</a>
+        <a href="terms.html" class="nav-link">Terms</a>
+        <a href="privacy.html" class="nav-link">Privacy</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html" class="header-hint">Home</a>
+        <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="header-cta" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </header>
+
+    <main class="offer-page-main">
+      <a href="index.html#offers" class="legal-back">← Back to all offers</a>
+
+      <div class="offer-page-head">
+        <p class="offer-kicker">
+          <span>Paytm</span>
+          <span class="kicker-sep" aria-hidden="true">·</span>
+          <span>Paid Loot</span>
+          <span class="kicker-sep" aria-hidden="true">·</span>
+          <span>Recharge</span>
+          <span class="kicker-sep" aria-hidden="true">·</span>
+          <span>App</span>
+        </p>
+        <h1 class="legal-title">Paytm Data Recharge Offer</h1>
+        <p class="legal-lead">
+          Get Vi 1GB, Airtel 1GB, or BSNL 2GB data packs for ₹1 using the promo codes below inside your Paytm account.
+        </p>
+      </div>
+
+      <div class="offer-grid">
+        <article class="offer-card">
+          <div class="offer-facts" aria-label="Offer summary">
+            <div class="fact-cell">
+              <span class="fact-label">Offer price</span>
+              <span class="fact-value">₹1</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">Vi data</span>
+              <span class="fact-value">1GB</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">Airtel data</span>
+              <span class="fact-value">1GB</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">BSNL data</span>
+              <span class="fact-value">2GB</span>
+            </div>
+          </div>
+
+          <div class="coupon-stack" aria-label="Promo codes">
+            <div class="coupon-box">
+              <div>
+                <span class="fact-label">Vi 1GB data @ ₹1 · on ₹22 pack</span>
+                <p class="coupon-code">VIDATA</p>
+              </div>
+              <button type="button" class="cta-secondary coupon-copy-btn" data-copy-code="VIDATA">Copy code</button>
+            </div>
+
+            <div class="coupon-box">
+              <div>
+                <span class="fact-label">Airtel 1GB data @ ₹1 · on ₹22 pack</span>
+                <p class="coupon-code">AIRDATA</p>
+              </div>
+              <button type="button" class="cta-secondary coupon-copy-btn" data-copy-code="AIRDATA">Copy code</button>
+            </div>
+
+            <div class="coupon-box">
+              <div>
+                <span class="fact-label">BSNL 2GB data @ ₹1 · on ₹19 pack</span>
+                <p class="coupon-code">BSNLDATA</p>
+              </div>
+              <button type="button" class="cta-secondary coupon-copy-btn" data-copy-code="BSNLDATA">Copy code</button>
+            </div>
+          </div>
+
+          <ol class="offer-steps">
+            <li>
+              <span class="offer-step-num">01</span>
+              <span>Open the <strong>Paytm App</strong> and go to <strong>Mobile Recharge</strong>.</span>
+            </li>
+            <li>
+              <span class="offer-step-num">02</span>
+              <span>Enter your mobile number and select the matching data pack: <strong>₹22 for Vi</strong>, <strong>₹22 for Airtel</strong>, or <strong>₹19 for BSNL</strong>.</span>
+            </li>
+            <li>
+              <span class="offer-step-num">03</span>
+              <span>Tap <strong>Apply Promocode</strong> and enter <strong>VIDATA</strong>, <strong>AIRDATA</strong>, or <strong>BSNLDATA</strong>.</span>
+            </li>
+            <li>
+              <span class="offer-step-num">04</span>
+              <span>Confirm the discount or ₹1 offer terms apply on your account before completing payment.</span>
+            </li>
+          </ol>
+
+          <div class="offer-actions">
+            <a href="index.html#offers" class="cta">All active offers</a>
+            <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="cta-secondary" target="_blank" rel="noopener noreferrer">More updates on Telegram</a>
+          </div>
+
+          <p class="offer-fineprint">
+            Account-specific promo codes — eligibility and availability vary by Paytm account and operator. Always check the final payable amount and Paytm T&amp;C before paying.
+          </p>
+        </article>
+
+        <aside class="proof-card" aria-labelledby="paytmProofTitle">
+          <div>
+            <p class="watch-meta">Paytm App screenshot</p>
+            <h2 class="watch-title" id="paytmProofTitle">Promo codes</h2>
+            <p class="watch-desc">Look for VIDATA, AIRDATA, or BSNLDATA under Apply Promocode during recharge checkout.</p>
+          </div>
+
+          <div class="proof-img-wrap">
+            <img
+              src="/assets/aistudio/IMG_20261229_031114_433_e4c32995.jpg"
+              alt="Paytm promo codes screenshot showing VIDATA for 1GB Vi data at ₹1 on ₹22 pack, AIRDATA for 1GB Airtel data at ₹1 on ₹22 pack, and BSNLDATA for 2GB BSNL data at ₹1 on ₹19 pack"
+              class="proof-img"
+              referrerpolicy="no-referrer"
+            >
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <div class="liquid-drip-wrap" aria-hidden="true">
+      <svg class="liquid-drip-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,0 L1440,0 L1440,34 C1380,34 1372,88 1344,88 C1316,88 1310,36 1254,36 C1190,36 1184,112 1152,112 C1120,112 1112,32 1038,32 C972,32 968,78 938,78 C908,78 898,28 824,28 C762,28 756,104 720,104 C684,104 676,34 612,34 C548,34 542,84 510,84 C478,84 470,30 398,30 C332,30 326,110 294,110 C262,110 256,36 184,36 C126,36 118,74 88,74 C58,74 50,30 0,30 Z" fill="#790B13" opacity="0.52"/>
+        <path d="M0,0 L1440,0 L1440,18 C1392,18 1384,62 1360,62 C1336,62 1326,18 1262,18 C1202,18 1196,86 1168,86 C1140,86 1134,16 1048,16 C986,16 978,56 952,56 C926,56 916,14 832,14 C774,14 764,74 734,74 C704,74 696,20 622,20 C562,20 554,60 526,60 C498,60 490,14 408,14 C346,14 338,78 310,78 C282,78 274,18 194,18 C136,18 128,50 104,50 C80,50 72,14 0,14 Z" fill="#C81422" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand">Aura Gang</p>
+          <p class="footer-tagline">Active offers, guides, and community updates in one place.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="footer-link" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://chat.whatsapp.com/J03gquESyHe4MVMhbOL6Bq?s=cl&p=a&iam=2" class="footer-link" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="terms.html" class="footer-link">Terms</a>
+          <a href="privacy.html" class="footer-link">Privacy</a>
+        </nav>
+      </div>
+
+      <p class="footer-legal">© <span id="currentYear">2026</span> Aura Gang. Always read linked campaign terms before joining.</p>
+    </footer>
+  </div>
+
+  <script src="main.js?v=16" defer></script>
+</body>
+</html>
+
+
+===== FILE: privacy.html =====
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Privacy | Aura Gang</title>
+
+  <meta name="description" content="How the Aura Gang site handles data, caching, and external links.">
+  <meta name="theme-color" content="#070608">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=16">
+</head>
+<body id="top">
+
+  <div class="liquid-bg" aria-hidden="true">
+    <div class="liquid-blob liquid-blob-a"></div>
+    <div class="liquid-blob liquid-blob-b"></div>
+    <div class="liquid-blob liquid-blob-c"></div>
+  </div>
+
+<div class="web-layer" aria-hidden="true">
+    <svg class="web web-tl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+    <svg class="web web-br" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  </div>
+
+  <div class="spider-thread" id="spiderThread" aria-hidden="true"></div>
+  <div class="hang-spider" id="hangSpider" aria-hidden="true">
+    <svg viewBox="0 0 60 50" aria-hidden="true">
+      <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+      <circle cx="25" cy="27" r="4" fill="#C81422"/>
+      <circle cx="35" cy="27" r="4" fill="#C81422"/>
+    </svg>
+  </div>
+
+  <div class="page-shell">
+
+    <header class="site-header">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Aura Gang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html#offers" class="nav-link">Offers</a>
+        <a href="terms.html" class="nav-link">Terms</a>
+        <a href="privacy.html" class="nav-link" aria-current="page">Privacy</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html" class="header-hint">Home</a>
+        <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="header-cta" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </header>
+
+    <main class="legal-main">
+      <a href="index.html" class="legal-back">← Back to Aura Gang</a>
+      <h1 class="legal-title">Privacy</h1>
+      <p class="legal-lead">
+        A straightforward summary of what this site does and does not collect when you visit.
+      </p>
+
+      <div class="legal-article">
+        <section class="legal-section">
+          <h2>01. No accounts or tracking cookies</h2>
+          <p>
+            This site does not require sign-up, does not collect form submissions, and does not set advertising or analytics cookies.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>02. Server request protection</h2>
+          <p>
+            To keep the site responsive, the web server counts recent requests per IP address in memory for short rate-limiting windows. Those counters expire automatically and are not saved to a database or shared with third parties.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>03. Offline caching</h2>
+          <p>
+            This site registers a service worker so core static files (pages, styles, scripts, and icons) can load faster or offline. You can clear that cache at any time from your browser settings.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>04. Fonts and external links</h2>
+          <p>
+            Page fonts are loaded from Google Fonts, which receives standard browser request headers when fetching the font files.
+          </p>
+          <p>
+            When you follow links to Telegram or WhatsApp, those platforms process your activity under their own privacy policies and terms.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>05. Policy updates</h2>
+          <p>
+            If future features such as a storefront or campaign forms are added, this page will be updated to explain what information those features require.
+          </p>
+          <p>
+            Read the <a href="terms.html">Terms &amp; rules page</a> for guidance on using the site and linked campaigns.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <div class="liquid-drip-wrap" aria-hidden="true">
+      <svg class="liquid-drip-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,0 L1440,0 L1440,34 C1380,34 1372,88 1344,88 C1316,88 1310,36 1254,36 C1190,36 1184,112 1152,112 C1120,112 1112,32 1038,32 C972,32 968,78 938,78 C908,78 898,28 824,28 C762,28 756,104 720,104 C684,104 676,34 612,34 C548,34 542,84 510,84 C478,84 470,30 398,30 C332,30 326,110 294,110 C262,110 256,36 184,36 C126,36 118,74 88,74 C58,74 50,30 0,30 Z" fill="#790B13" opacity="0.52"/>
+        <path d="M0,0 L1440,0 L1440,18 C1392,18 1384,62 1360,62 C1336,62 1326,18 1262,18 C1202,18 1196,86 1168,86 C1140,86 1134,16 1048,16 C986,16 978,56 952,56 C926,56 916,14 832,14 C774,14 764,74 734,74 C704,74 696,20 622,20 C562,20 554,60 526,60 C498,60 490,14 408,14 C346,14 338,78 310,78 C282,78 274,18 194,18 C136,18 128,50 104,50 C80,50 72,14 0,14 Z" fill="#C81422" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand">Aura Gang</p>
+          <p class="footer-tagline">Campaigns, releases, and community updates in one place.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="footer-link" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://chat.whatsapp.com/J03gquESyHe4MVMhbOL6Bq?s=cl&p=a&iam=2" class="footer-link" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="terms.html" class="footer-link">Terms</a>
+        </nav>
+      </div>
+
+      <p class="footer-legal">© <span id="currentYear">2026</span> Aura Gang. Always read linked campaign terms before joining.</p>
+    </footer>
+  </div>
+
+  <script src="main.js?v=16" defer></script>
+</body>
+</html>
+
+
+===== FILE: quiz.html =====
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Super Chennai Chenz Quiz | Aura Gang</title>
+
+  <meta name="description" content="Play the Super Chennai Chenz Quiz. Reach 18–24 minimum XP for a chance to be one of 3 daily ₹300 Amazon Gift Card winners (once per number).">
+  <meta name="theme-color" content="#070608">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=16">
+</head>
+<body id="top">
+
+  <div class="liquid-bg" aria-hidden="true">
+    <div class="liquid-blob liquid-blob-a"></div>
+    <div class="liquid-blob liquid-blob-b"></div>
+    <div class="liquid-blob liquid-blob-c"></div>
+  </div>
+
+<div class="web-layer" aria-hidden="true">
+    <svg class="web web-tl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+    <svg class="web web-br" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  </div>
+
+  <div class="spider-thread" id="spiderThread" aria-hidden="true"></div>
+  <div class="hang-spider" id="hangSpider" aria-hidden="true">
+    <svg viewBox="0 0 60 50" aria-hidden="true">
+      <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+      <circle cx="25" cy="27" r="4" fill="#C81422"/>
+      <circle cx="35" cy="27" r="4" fill="#C81422"/>
+    </svg>
+  </div>
+
+  <div class="page-shell">
+
+    <header class="site-header">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Aura Gang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html#offers" class="nav-link">Offers</a>
+        <a href="terms.html" class="nav-link">Terms</a>
+        <a href="privacy.html" class="nav-link">Privacy</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html" class="header-hint">Home</a>
+        <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="header-cta" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </header>
+
+    <main class="offer-page-main">
+      <a href="index.html#offers" class="legal-back">← Back to all offers</a>
+
+      <div class="offer-page-head">
+        <p class="offer-kicker">
+          <span>Super Chennai</span>
+          <span class="kicker-sep" aria-hidden="true">·</span>
+          <span>Amazon Gift Card</span>
+        </p>
+        <h1 class="legal-title">Super Chennai Chenz Quiz</h1>
+        <p class="legal-lead">
+          Create your account, play the quiz to hit the 18–24 minimum XP mark, and try your luck for a daily ₹300 Amazon Gift Card reward.
+        </p>
+      </div>
+
+      <article class="offer-card offer-card-solo">
+        <div class="offer-facts" aria-label="Quiz reward summary">
+          <div class="fact-cell">
+            <span class="fact-label">Reward</span>
+            <span class="fact-value">₹300</span>
+          </div>
+          <div class="fact-cell">
+            <span class="fact-label">Daily winners</span>
+            <span class="fact-value">3 users</span>
+          </div>
+          <div class="fact-cell">
+            <span class="fact-label">Minimum XP</span>
+            <span class="fact-value">18–24</span>
+          </div>
+          <div class="fact-cell">
+            <span class="fact-label">Limit</span>
+            <span class="fact-value">1× / number</span>
+          </div>
+        </div>
+
+        <ol class="offer-steps">
+          <li>
+            <span class="offer-step-num">01</span>
+            <span>Open the quiz website and create your account using your mobile number.</span>
+          </li>
+          <li>
+            <span class="offer-step-num">02</span>
+            <span>Play the quiz and score at least <strong>18–24 XP</strong> to qualify.</span>
+          </li>
+          <li>
+            <span class="offer-step-num">03</span>
+            <span>Need help finding an answer? Use <strong>Google Lens</strong> while playing to look up the right option.</span>
+          </li>
+          <li>
+            <span class="offer-step-num">04</span>
+            <span><strong>Daily 3 users get ₹300 as an Amazon Gift Card</strong> — each mobile number can win <strong>only once</strong>. Try your luck!</span>
+          </li>
+        </ol>
+
+        <div class="offer-actions">
+          <a href="https://chenzquiz.superchennai.com/" class="cta" target="_blank" rel="noopener noreferrer">Open Quiz Website</a>
+          <a href="index.html#offers" class="cta-secondary">All active offers</a>
+        </div>
+
+        <p class="offer-fineprint">
+          Daily reward cap: 3 users win a ₹300 Amazon Gift Card each, limited to 1 win per mobile number. Check the Super Chennai Chenz Quiz website directly for current rules.
+        </p>
+      </article>
+    </main>
+
+    <div class="liquid-drip-wrap" aria-hidden="true">
+      <svg class="liquid-drip-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,0 L1440,0 L1440,34 C1380,34 1372,88 1344,88 C1316,88 1310,36 1254,36 C1190,36 1184,112 1152,112 C1120,112 1112,32 1038,32 C972,32 968,78 938,78 C908,78 898,28 824,28 C762,28 756,104 720,104 C684,104 676,34 612,34 C548,34 542,84 510,84 C478,84 470,30 398,30 C332,30 326,110 294,110 C262,110 256,36 184,36 C126,36 118,74 88,74 C58,74 50,30 0,30 Z" fill="#790B13" opacity="0.52"/>
+        <path d="M0,0 L1440,0 L1440,18 C1392,18 1384,62 1360,62 C1336,62 1326,18 1262,18 C1202,18 1196,86 1168,86 C1140,86 1134,16 1048,16 C986,16 978,56 952,56 C926,56 916,14 832,14 C774,14 764,74 734,74 C704,74 696,20 622,20 C562,20 554,60 526,60 C498,60 490,14 408,14 C346,14 338,78 310,78 C282,78 274,18 194,18 C136,18 128,50 104,50 C80,50 72,14 0,14 Z" fill="#C81422" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand">Aura Gang</p>
+          <p class="footer-tagline">Campaigns, releases, and community updates in one place.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="footer-link" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://chat.whatsapp.com/J03gquESyHe4MVMhbOL6Bq?s=cl&p=a&iam=2" class="footer-link" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="terms.html" class="footer-link">Terms</a>
+          <a href="privacy.html" class="footer-link">Privacy</a>
+        </nav>
+      </div>
+
+      <p class="footer-legal">© <span id="currentYear">2026</span> Aura Gang. Always read linked campaign terms before joining.</p>
+    </footer>
+  </div>
+
+  <script src="main.js?v=16" defer></script>
+</body>
+</html>
+
+
+===== FILE: terms.html =====
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Terms &amp; Rules | Aura Gang</title>
+
+  <meta name="description" content="Terms of use and campaign participation rules for Aura Gang.">
+  <meta name="theme-color" content="#070608">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=16">
+</head>
+<body id="top">
+
+  <div class="liquid-bg" aria-hidden="true">
+    <div class="liquid-blob liquid-blob-a"></div>
+    <div class="liquid-blob liquid-blob-b"></div>
+    <div class="liquid-blob liquid-blob-c"></div>
+  </div>
+
+<div class="web-layer" aria-hidden="true">
+    <svg class="web web-tl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+    <svg class="web web-br" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  </div>
+
+  <div class="spider-thread" id="spiderThread" aria-hidden="true"></div>
+  <div class="hang-spider" id="hangSpider" aria-hidden="true">
+    <svg viewBox="0 0 60 50" aria-hidden="true">
+      <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+      <circle cx="25" cy="27" r="4" fill="#C81422"/>
+      <circle cx="35" cy="27" r="4" fill="#C81422"/>
+    </svg>
+  </div>
+
+  <div class="page-shell">
+
+    <header class="site-header">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Aura Gang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html#offers" class="nav-link">Offers</a>
+        <a href="terms.html" class="nav-link" aria-current="page">Terms</a>
+        <a href="privacy.html" class="nav-link">Privacy</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html" class="header-hint">Home</a>
+        <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="header-cta" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </header>
+
+    <main class="legal-main">
+      <a href="index.html" class="legal-back">← Back to Aura Gang</a>
+      <h1 class="legal-title">Terms &amp; rules</h1>
+      <p class="legal-lead">
+        Plain-language guidelines for using this site, joining external community channels, and participating in linked campaigns or releases.
+      </p>
+
+      <div class="legal-article">
+        <section class="legal-section">
+          <h2>01. What this site is</h2>
+          <p>
+            Aura Gang is a hub for sharing links to campaigns, future shop releases, and community spaces. Any campaign or store link will be posted here only when active.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>02. Campaigns and eligibility</h2>
+          <p>
+            Before participating in any reward drop or giveaway linked from this site, review the full terms published on that campaign’s own page. Eligibility, start and end dates, and claim steps are set by each campaign.
+          </p>
+          <ul class="legal-list">
+            <li>Check who is eligible to join before entering.</li>
+            <li>Note any deadline or quantity limit stated in the campaign rules.</li>
+            <li>Do not share passwords, one-time codes, or payment details through community chats.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>03. External links</h2>
+          <p>
+            Links to platforms such as Telegram and WhatsApp take you outside this site. We do not control those third-party services, their uptime, or their policies. Always double-check the URL in your browser before signing in or interacting.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>04. Community conduct</h2>
+          <p>
+            When joining the linked Telegram channel or WhatsApp group, treat other members with respect, avoid spam or misleading links, and follow the pinned guidelines in each space.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>05. Shop releases</h2>
+          <p>
+            When storefront links are added, sizing details, shipping regions, delivery timelines, and return or exchange conditions will be listed on the linked product or checkout page.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>06. Updates to these terms</h2>
+          <p>
+            These terms may be updated as new features, campaigns, or links are added to the site. Continued use of this site after updates means you agree to the revised version.
+          </p>
+          <p>
+            For information on how this site handles data, read the <a href="privacy.html">Privacy page</a>.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <div class="liquid-drip-wrap" aria-hidden="true">
+      <svg class="liquid-drip-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,0 L1440,0 L1440,34 C1380,34 1372,88 1344,88 C1316,88 1310,36 1254,36 C1190,36 1184,112 1152,112 C1120,112 1112,32 1038,32 C972,32 968,78 938,78 C908,78 898,28 824,28 C762,28 756,104 720,104 C684,104 676,34 612,34 C548,34 542,84 510,84 C478,84 470,30 398,30 C332,30 326,110 294,110 C262,110 256,36 184,36 C126,36 118,74 88,74 C58,74 50,30 0,30 Z" fill="#790B13" opacity="0.52"/>
+        <path d="M0,0 L1440,0 L1440,18 C1392,18 1384,62 1360,62 C1336,62 1326,18 1262,18 C1202,18 1196,86 1168,86 C1140,86 1134,16 1048,16 C986,16 978,56 952,56 C926,56 916,14 832,14 C774,14 764,74 734,74 C704,74 696,20 622,20 C562,20 554,60 526,60 C498,60 490,14 408,14 C346,14 338,78 310,78 C282,78 274,18 194,18 C136,18 128,50 104,50 C80,50 72,14 0,14 Z" fill="#C81422" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand">Aura Gang</p>
+          <p class="footer-tagline">Campaigns, releases, and community updates in one place.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="footer-link" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://chat.whatsapp.com/J03gquESyHe4MVMhbOL6Bq?s=cl&p=a&iam=2" class="footer-link" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="privacy.html" class="footer-link">Privacy</a>
+        </nav>
+      </div>
+
+      <p class="footer-legal">© <span id="currentYear">2026</span> Aura Gang. Always read linked campaign terms before joining.</p>
+    </footer>
+  </div>
+
+  <script src="main.js?v=16" defer></script>
+</body>
+</html>
+
+
+===== FILE: uonomaster.html =====
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Uono Master ₹60 Sign Up Offer | Aura Gang</title>
+
+  <meta name="description" content="Uono Master ₹60 sign up bonus, ₹100 minimum withdrawal, and 5 SMS tasks requirement with video walkthrough and withdrawal screenshot.">
+  <meta name="theme-color" content="#070608">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=16">
+</head>
+<body id="top">
+
+  <div class="liquid-bg" aria-hidden="true">
+    <div class="liquid-blob liquid-blob-a"></div>
+    <div class="liquid-blob liquid-blob-b"></div>
+    <div class="liquid-blob liquid-blob-c"></div>
+  </div>
+
+<div class="web-layer" aria-hidden="true">
+    <svg class="web web-tl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+    <svg class="web web-br" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  </div>
+
+  <div class="spider-thread" id="spiderThread" aria-hidden="true"></div>
+  <div class="hang-spider" id="hangSpider" aria-hidden="true">
+    <svg viewBox="0 0 60 50" aria-hidden="true">
+      <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+      <circle cx="25" cy="27" r="4" fill="#C81422"/>
+      <circle cx="35" cy="27" r="4" fill="#C81422"/>
+    </svg>
+  </div>
+
+  <div class="page-shell">
+
+    <header class="site-header">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Aura Gang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html#offers" class="nav-link">Offers</a>
+        <a href="terms.html" class="nav-link">Terms</a>
+        <a href="privacy.html" class="nav-link">Privacy</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html" class="header-hint">Home</a>
+        <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="header-cta" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </header>
+
+    <main class="offer-page-main">
+      <a href="index.html#offers" class="legal-back">← Back to all offers</a>
+
+      <div class="offer-page-head">
+        <p class="offer-kicker">
+          <span>Uono Master</span>
+          <span class="kicker-sep" aria-hidden="true">·</span>
+          <span>Free Loot</span>
+          <span class="kicker-sep" aria-hidden="true">·</span>
+          <span>App</span>
+          <span class="kicker-sep" aria-hidden="true">·</span>
+          <span>Bank / UPI</span>
+          <span class="kicker-sep" aria-hidden="true">·</span>
+          <span>SMS Tasks</span>
+        </p>
+        <h1 class="legal-title">Uono Master ₹60 Sign Up</h1>
+        <p class="legal-lead">
+          Sign up through the invite link for the listed ₹60 bonus. Minimum withdrawal is ₹100 with 5 SMS tasks required to unlock withdrawal. Watch the video below for the full walkthrough.
+        </p>
+      </div>
+
+      <div class="offer-grid">
+        <article class="offer-card">
+          <div class="offer-facts" aria-label="Offer summary">
+            <div class="fact-cell">
+              <span class="fact-label">Sign up</span>
+              <span class="fact-value">₹60</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">Min withdraw</span>
+              <span class="fact-value">₹100</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">Tasks</span>
+              <span class="fact-value">5 SMS</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">Payout</span>
+              <span class="fact-value">Bank / UPI</span>
+            </div>
+          </div>
+
+          <div class="coupon-box">
+            <div>
+              <span class="fact-label">Invite code</span>
+              <p class="coupon-code" id="inviteCode">HNID03RJ</p>
+            </div>
+            <button type="button" class="cta-secondary coupon-copy-btn" data-copy-code="HNID03RJ">Copy code</button>
+          </div>
+
+          <ol class="offer-steps">
+            <li>
+              <span class="offer-step-num">01</span>
+              <span>Open the app link below, download and install the <strong>Uono Master</strong> app, and create a new account with invite code <strong>HNID03RJ</strong>.</span>
+            </li>
+            <li>
+              <span class="offer-step-num">02</span>
+              <span>Check the <strong>New User Tasks</strong> section inside the app (Telegram channel join, bank card bind, and listed starter rewards).</span>
+            </li>
+            <li>
+              <span class="offer-step-num">03</span>
+              <span>Complete the <strong>5 SMS tasks</strong> required for withdrawal, then link your bank account or UPI ID inside Wallet.</span>
+            </li>
+            <li>
+              <span class="offer-step-num">04</span>
+              <span>Once your withdrawable balance hits <strong>₹100</strong>, submit a withdrawal request. Note that the app walkthrough shows a <strong>3% + ₹6 withdrawal fee</strong>.</span>
+            </li>
+          </ol>
+
+          <div class="offer-actions">
+            <a href="https://uonoboxa.com/landing-page-redirect?invite_code=HNID03RJ" class="cta" target="_blank" rel="noopener noreferrer">Open App Link</a>
+            <a href="index.html#offers" class="cta-secondary">All offers</a>
+          </div>
+
+          <p class="offer-fineprint">
+            Third-party APK app — review permissions carefully before granting SMS access or sharing bank/UPI details, check the withdrawal fee (3% + ₹6 shown in the video), and note that some app tasks shown in the walkthrough involve deposits or real-money gaming (18+ only).
+          </p>
+        </article>
+
+        <div class="media-stack">
+          <aside class="video-card" aria-labelledby="uonoVideoTitle">
+            <div>
+              <p class="watch-meta">Full process video · 2:31</p>
+              <h2 class="watch-title" id="uonoVideoTitle">Watch how to do</h2>
+              <p class="watch-desc">Walkthrough covering app install, registration, New User Tasks, bank link, and withdrawal steps.</p>
+            </div>
+
+            <video class="video-card-player" src="/assets/aistudio/VID_20261229_025142_934_136ee545.mp4" controls playsinline preload="metadata"></video>
+          </aside>
+
+          <aside class="proof-card" aria-labelledby="uonoProofTitle">
+            <div>
+              <p class="watch-meta">Submitted screenshot</p>
+              <h2 class="watch-title" id="uonoProofTitle">Withdrawal history</h2>
+              <p class="watch-desc">User-submitted bank transfer history and SMS credit alert shown for reference.</p>
+            </div>
+
+            <div class="proof-img-wrap">
+              <img
+                src="/assets/aistudio/IMG_20261229_025049_391_c379d7d9.jpg"
+                alt="Uono Master withdrawal history screenshot showing bank transfer requests of ₹1,000.00 alongside a Jio Payments Bank SMS credit alert"
+                class="proof-img"
+                referrerpolicy="no-referrer"
+              >
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <div class="liquid-drip-wrap" aria-hidden="true">
+      <svg class="liquid-drip-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,0 L1440,0 L1440,34 C1380,34 1372,88 1344,88 C1316,88 1310,36 1254,36 C1190,36 1184,112 1152,112 C1120,112 1112,32 1038,32 C972,32 968,78 938,78 C908,78 898,28 824,28 C762,28 756,104 720,104 C684,104 676,34 612,34 C548,34 542,84 510,84 C478,84 470,30 398,30 C332,30 326,110 294,110 C262,110 256,36 184,36 C126,36 118,74 88,74 C58,74 50,30 0,30 Z" fill="#790B13" opacity="0.52"/>
+        <path d="M0,0 L1440,0 L1440,18 C1392,18 1384,62 1360,62 C1336,62 1326,18 1262,18 C1202,18 1196,86 1168,86 C1140,86 1134,16 1048,16 C986,16 978,56 952,56 C926,56 916,14 832,14 C774,14 764,74 734,74 C704,74 696,20 622,20 C562,20 554,60 526,60 C498,60 490,14 408,14 C346,14 338,78 310,78 C282,78 274,18 194,18 C136,18 128,50 104,50 C80,50 72,14 0,14 Z" fill="#C81422" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand">Aura Gang</p>
+          <p class="footer-tagline">Active offers, guides, and community updates in one place.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="footer-link" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://chat.whatsapp.com/J03gquESyHe4MVMhbOL6Bq?s=cl&p=a&iam=2" class="footer-link" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="terms.html" class="footer-link">Terms</a>
+          <a href="privacy.html" class="footer-link">Privacy</a>
+        </nav>
+      </div>
+
+      <p class="footer-legal">© <span id="currentYear">2026</span> Aura Gang. Always read linked campaign terms before joining.</p>
+    </footer>
+  </div>
+
+  <script src="main.js?v=16" defer></script>
+</body>
+</html>
+
+
+===== FILE: vi.html =====
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Vi Buy 1 Get 1 Recharge Offer | Aura Gang</title>
+
+  <meta name="description" content="User-specific Vi ₹349 Buy 1 Get 1 Free recharge offer. 56 days validity, 1.5GB/day, Unlimited 5G, OTTs & Live TV, weekend data rollover. Check in your Vi App.">
+  <meta name="theme-color" content="#070608">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=16">
+</head>
+<body id="top">
+
+  <div class="liquid-bg" aria-hidden="true">
+    <div class="liquid-blob liquid-blob-a"></div>
+    <div class="liquid-blob liquid-blob-b"></div>
+    <div class="liquid-blob liquid-blob-c"></div>
+  </div>
+
+<div class="web-layer" aria-hidden="true">
+    <svg class="web web-tl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+    <svg class="web web-br" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  </div>
+
+  <div class="spider-thread" id="spiderThread" aria-hidden="true"></div>
+  <div class="hang-spider" id="hangSpider" aria-hidden="true">
+    <svg viewBox="0 0 60 50" aria-hidden="true">
+      <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+      <circle cx="25" cy="27" r="4" fill="#C81422"/>
+      <circle cx="35" cy="27" r="4" fill="#C81422"/>
+    </svg>
+  </div>
+
+  <div class="page-shell">
+
+    <header class="site-header">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Aura Gang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html#offers" class="nav-link">Offers</a>
+        <a href="terms.html" class="nav-link">Terms</a>
+        <a href="privacy.html" class="nav-link">Privacy</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html" class="header-hint">Home</a>
+        <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="header-cta" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </header>
+
+    <main class="offer-page-main">
+      <a href="index.html#offers" class="legal-back">← Back to all offers</a>
+
+      <div class="offer-page-head">
+        <p class="offer-kicker">
+          <span>Vi Recharge</span>
+          <span class="kicker-sep" aria-hidden="true">·</span>
+          <span>User specific · Check Vi App</span>
+        </p>
+        <h1 class="legal-title">Vi Buy 1 Get 1 Free Recharge</h1>
+        <p class="legal-lead">
+          Do a ₹349 recharge and get ₹349 for free on eligible numbers. This is a user-specific limited-time offer—check directly inside your Vi App.
+        </p>
+      </div>
+
+      <div class="offer-grid">
+        <article class="offer-card">
+          <div class="offer-facts" aria-label="Recharge plan summary">
+            <div class="fact-cell">
+              <span class="fact-label">Recharge</span>
+              <span class="fact-value">₹349</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">Free value</span>
+              <span class="fact-value">₹349</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">Validity</span>
+              <span class="fact-value">56 days</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">Data</span>
+              <span class="fact-value">1.5GB/day</span>
+            </div>
+          </div>
+
+          <ol class="offer-steps">
+            <li>
+              <span class="offer-step-num">01</span>
+              <span>Open the <strong>Vi App</strong> on your phone and log in with your Vi mobile number.</span>
+            </li>
+            <li>
+              <span class="offer-step-num">02</span>
+              <span>Go to the recharge section and check if the <strong>Buy 1 Get 1 FREE : Limited Time Offer</strong> banner appears on the ₹349 pack.</span>
+            </li>
+            <li>
+              <span class="offer-step-num">03</span>
+              <span>If eligible, complete the ₹349 recharge to get the ₹349 free benefit along with the listed pack perks: <strong>Unlimited 5G Data</strong>, <strong>FREE OTTs &amp; Live TV (Vi Movies &amp; TV)</strong>, and <strong>weekend data rollover</strong>.</span>
+            </li>
+          </ol>
+
+          <div class="offer-actions">
+            <a href="index.html#offers" class="cta">All active offers</a>
+            <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="cta-secondary" target="_blank" rel="noopener noreferrer">More updates on Telegram</a>
+          </div>
+
+          <p class="offer-fineprint">
+            User-specific offer — availability depends on your Vi number. Confirm the Buy 1 Get 1 Free banner and plan terms inside your Vi App before paying.
+          </p>
+        </article>
+
+        <aside class="proof-card" aria-labelledby="viPreviewTitle">
+          <div>
+            <p class="watch-meta">Vi App preview</p>
+            <h2 class="watch-title" id="viPreviewTitle">Offer banner</h2>
+            <p class="watch-desc">Look for this ₹349 Buy 1 Get 1 Free card (56 days · 1.5GB/day) inside your Vi App.</p>
+          </div>
+
+          <div class="proof-img-wrap">
+            <img
+              src="/assets/aistudio/IMG_20261229_024105_464_2e94c613.jpg"
+              alt="Vi App screenshot showing ₹349 Buy 1 Get 1 Free limited time offer with 56 days validity, 1.5GB/day data, Unlimited 5G, Vi Movies & TV, and weekend data rollover"
+              class="proof-img"
+              referrerpolicy="no-referrer"
+            >
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <div class="liquid-drip-wrap" aria-hidden="true">
+      <svg class="liquid-drip-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,0 L1440,0 L1440,34 C1380,34 1372,88 1344,88 C1316,88 1310,36 1254,36 C1190,36 1184,112 1152,112 C1120,112 1112,32 1038,32 C972,32 968,78 938,78 C908,78 898,28 824,28 C762,28 756,104 720,104 C684,104 676,34 612,34 C548,34 542,84 510,84 C478,84 470,30 398,30 C332,30 326,110 294,110 C262,110 256,36 184,36 C126,36 118,74 88,74 C58,74 50,30 0,30 Z" fill="#790B13" opacity="0.52"/>
+        <path d="M0,0 L1440,0 L1440,18 C1392,18 1384,62 1360,62 C1336,62 1326,18 1262,18 C1202,18 1196,86 1168,86 C1140,86 1134,16 1048,16 C986,16 978,56 952,56 C926,56 916,14 832,14 C774,14 764,74 734,74 C704,74 696,20 622,20 C562,20 554,60 526,60 C498,60 490,14 408,14 C346,14 338,78 310,78 C282,78 274,18 194,18 C136,18 128,50 104,50 C80,50 72,14 0,14 Z" fill="#C81422" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand">Aura Gang</p>
+          <p class="footer-tagline">Campaigns, releases, and community updates in one place.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="footer-link" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://chat.whatsapp.com/J03gquESyHe4MVMhbOL6Bq?s=cl&p=a&iam=2" class="footer-link" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="terms.html" class="footer-link">Terms</a>
+          <a href="privacy.html" class="footer-link">Privacy</a>
+        </nav>
+      </div>
+
+      <p class="footer-legal">© <span id="currentYear">2026</span> Aura Gang. Always read linked campaign terms before joining.</p>
+    </footer>
+  </div>
+
+  <script src="main.js?v=16" defer></script>
+</body>
+</html>
+
+
+===== FILE: winfix.html =====
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Winfix ₹100 Bonus Offer | Aura Gang</title>
+
+  <meta name="description" content="Winfix ₹100 signup bonus using coupon code freecash100. Minimum withdrawal ₹300. Age 18+ and bank account required.">
+  <meta name="theme-color" content="#070608">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=16">
+</head>
+<body id="top">
+
+  <div class="liquid-bg" aria-hidden="true">
+    <div class="liquid-blob liquid-blob-a"></div>
+    <div class="liquid-blob liquid-blob-b"></div>
+    <div class="liquid-blob liquid-blob-c"></div>
+  </div>
+
+<div class="web-layer" aria-hidden="true">
+    <svg class="web web-tl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+    <svg class="web web-br" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  </div>
+
+  <div class="spider-thread" id="spiderThread" aria-hidden="true"></div>
+  <div class="hang-spider" id="hangSpider" aria-hidden="true">
+    <svg viewBox="0 0 60 50" aria-hidden="true">
+      <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+      <circle cx="25" cy="27" r="4" fill="#C81422"/>
+      <circle cx="35" cy="27" r="4" fill="#C81422"/>
+    </svg>
+  </div>
+
+  <div class="page-shell">
+
+    <header class="site-header">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Aura Gang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html#offers" class="nav-link">Offers</a>
+        <a href="terms.html" class="nav-link">Terms</a>
+        <a href="privacy.html" class="nav-link">Privacy</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html" class="header-hint">Home</a>
+        <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="header-cta" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </header>
+
+    <main class="offer-page-main">
+      <a href="index.html#offers" class="legal-back">← Back to all offers</a>
+
+      <div class="offer-page-head">
+        <p class="offer-kicker">
+          <span>Winfix Bonus</span>
+          <span class="kicker-sep" aria-hidden="true">·</span>
+          <span>18+ · Bank account required</span>
+        </p>
+        <h1 class="legal-title">Winfix ₹100 Bonus</h1>
+        <p class="legal-lead">
+          Register with the campaign link and redeem coupon code <strong>freecash100</strong> for a ₹100 bonus balance. Minimum withdrawal is ₹300.
+        </p>
+      </div>
+
+      <div class="offer-grid">
+        <article class="offer-card">
+          <div class="offer-facts" aria-label="Bonus summary">
+            <div class="fact-cell">
+              <span class="fact-label">Bonus</span>
+              <span class="fact-value">₹100</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">Min withdraw</span>
+              <span class="fact-value">₹300</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">Age</span>
+              <span class="fact-value">18+</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">Requirement</span>
+              <span class="fact-value">Bank</span>
+            </div>
+          </div>
+
+          <div class="coupon-box">
+            <div>
+              <span class="fact-label">Coupon code</span>
+              <p class="coupon-code" id="couponCode">freecash100</p>
+            </div>
+            <button type="button" class="cta-secondary coupon-copy-btn" data-copy-code="freecash100">Copy code</button>
+          </div>
+
+          <ol class="offer-steps">
+            <li>
+              <span class="offer-step-num">01</span>
+              <span>Open the registration link and create your account (<strong>age 18+ and bank account required</strong> for withdrawals).</span>
+            </li>
+            <li>
+              <span class="offer-step-num">02</span>
+              <span>On the home screen, tap <strong>Claim Now</strong> next to “Check your Bonuses”.</span>
+            </li>
+            <li>
+              <span class="offer-step-num">03</span>
+              <span>Enter coupon code <strong>freecash100</strong> in the bonus field and tap <strong>SEARCH</strong> to apply it.</span>
+            </li>
+            <li>
+              <span class="offer-step-num">04</span>
+              <span>Confirm <strong>₹100.00</strong> appears in your available balance. Minimum withdrawal is <strong>₹300</strong>.</span>
+            </li>
+          </ol>
+
+          <div class="offer-actions">
+            <a href="http://wfix.site/register?campaignId=freecash100" class="cta" target="_blank" rel="noopener noreferrer">Open Register Link</a>
+            <a href="index.html#offers" class="cta-secondary">All active offers</a>
+          </div>
+
+          <p class="offer-fineprint">
+            Age 18+ and bank account required. This is an external gaming/betting site served over HTTP—check local laws, read all bonus and withdrawal terms on the site, and participate responsibly.
+          </p>
+        </article>
+
+        <aside class="proof-card" aria-labelledby="winfixGuideTitle">
+          <div>
+            <p class="watch-meta">Step-by-step screenshots</p>
+            <h2 class="watch-title" id="winfixGuideTitle">How to claim</h2>
+            <p class="watch-desc">Tap Claim Now, enter freecash100 and tap Search, then verify the ₹100.00 balance.</p>
+          </div>
+
+          <div class="proof-img-wrap">
+            <img
+              src="/assets/aistudio/IMG_20261229_023946_980_94595481.jpg"
+              alt="Winfix steps: tap Claim Now on home screen, enter coupon code freecash100 and tap Search, and confirm 100.00 available balance"
+              class="proof-img"
+              referrerpolicy="no-referrer"
+            >
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <div class="liquid-drip-wrap" aria-hidden="true">
+      <svg class="liquid-drip-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,0 L1440,0 L1440,34 C1380,34 1372,88 1344,88 C1316,88 1310,36 1254,36 C1190,36 1184,112 1152,112 C1120,112 1112,32 1038,32 C972,32 968,78 938,78 C908,78 898,28 824,28 C762,28 756,104 720,104 C684,104 676,34 612,34 C548,34 542,84 510,84 C478,84 470,30 398,30 C332,30 326,110 294,110 C262,110 256,36 184,36 C126,36 118,74 88,74 C58,74 50,30 0,30 Z" fill="#790B13" opacity="0.52"/>
+        <path d="M0,0 L1440,0 L1440,18 C1392,18 1384,62 1360,62 C1336,62 1326,18 1262,18 C1202,18 1196,86 1168,86 C1140,86 1134,16 1048,16 C986,16 978,56 952,56 C926,56 916,14 832,14 C774,14 764,74 734,74 C704,74 696,20 622,20 C562,20 554,60 526,60 C498,60 490,14 408,14 C346,14 338,78 310,78 C282,78 274,18 194,18 C136,18 128,50 104,50 C80,50 72,14 0,14 Z" fill="#C81422" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand">Aura Gang</p>
+          <p class="footer-tagline">Campaigns, releases, and community updates in one place.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="footer-link" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://chat.whatsapp.com/J03gquESyHe4MVMhbOL6Bq?s=cl&p=a&iam=2" class="footer-link" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="terms.html" class="footer-link">Terms</a>
+          <a href="privacy.html" class="footer-link">Privacy</a>
+        </nav>
+      </div>
+
+      <p class="footer-legal">© <span id="currentYear">2026</span> Aura Gang. Always read linked campaign terms before joining.</p>
+    </footer>
+  </div>
+
+  <script src="main.js?v=16" defer></script>
+</body>
+</html>

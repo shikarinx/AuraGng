@@ -51,6 +51,8 @@ const PUBLIC_ASSETS = new Map([
   ["/hero.png", { file: "hero.png", type: "image/png", cache: "public, max-age=86400" }],
   ["/favicon.png", { file: "favicon.png", type: "image/png", cache: "public, max-age=86400" }],
   ["/favicon-32.png", { file: "favicon-32.png", type: "image/png", cache: "public, max-age=86400" }],
+  ["/fonts/chopsic.woff", { file: "fonts/chopsic.woff", type: "font/woff", cache: "public, max-age=86400" }],
+  ["/fonts/bassy.woff", { file: "fonts/bassy.woff", type: "font/woff", cache: "public, max-age=86400" }],
 ]);
 
 const VIDEO_ASSETS = new Map([
