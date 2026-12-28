@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!--
+HANDOFF FOR GEMINI
+Finish this mobile-first, multi-purpose site. Rules:
+1. Only two colours: #790B13 and #FFF0DC (opacity variations are fine).
+2. Keep the 3D particle object as the centrepiece. Each mode morphs it.
+3. Edit content in MODES. Add a mode by adding an entry and a shape function.
+4. No invented numbers, "verified"/"official" badges or partner names. Add them only with proof and linked terms.
+5. To use with the existing Express server, move CSS to style.css and JS to main.js (its CSP blocks inline code), then update sw.js cache name.
+6. Still to do: real links, real content, desktop layout, terms and privacy pages.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aura Gang</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#790B13;--cream:#FFF0DC}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--red);color:var(--cream);font:16px/1.55 "DM Sans",system-ui,sans-serif}
+main{max-width:430px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 22px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-weight:700}
+h1{font:400 clamp(64px,23vw,104px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;margin-top:10px}
+canvas{display:block;width:100%;height:340px;touch-action:pan-y;cursor:grab}
+nav{display:flex;border:1px solid var(--cream);border-radius:99px;padding:4px}
+button,a{font:700 15px "DM Sans",system-ui,sans-serif;cursor:pointer}
+nav button{flex:1;min-height:42px;background:none;border:0;border-radius:99px;color:var(--cream)}
+nav button[aria-pressed=true]{background:var(--cream);color:var(--red)}
+:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+#text{margin:22px 0 18px;min-height:50px}
+.cta{display:flex;justify-content:center;align-items:center;min-height:54px;border-radius:14px;background:var(--cream);color:var(--red);text-decoration:none}
+ul{list-style:none;margin-top:26px}
+li{border-top:1px solid rgba(255,240,220,.3);padding:16px 0}
+#note{font-size:14px;min-height:22px;margin-top:10px;text-align:center}
+main{position:relative;overflow:hidden}
+.web{position:absolute;width:230px;fill:none;stroke:var(--cream);stroke-width:1;opacity:.45;pointer-events:none}
+.web path{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,.45))}
+#hang{position:fixed;top:0;right:max(8px,calc(50% - 208px));z-index:5;pointer-events:none;width:44px}
+#thread{width:2px;height:40px;margin:auto;background:var(--cream)}
+#hang svg{display:block;width:44px}
+.stick{width:max-content;max-width:100%;margin:34px 0 0;padding:10px 16px;display:flex;align-items:center;gap:10px;background:var(--cream);color:var(--red);border:3px solid var(--red);outline:4px solid var(--cream);border-radius:18px;font:400 24px Anton,Impact,sans-serif;text-transform:uppercase;box-shadow:8px 9px 0 rgba(0,0,0,.3);transform:rotate(-5deg)}
+.stick svg{width:46px;flex:none}
+.stick.r{margin-left:auto;transform:rotate(5deg)}
+.js .stick,.js li{opacity:0;translate:0 40px;transition:opacity .4s,translate .5s cubic-bezier(.2,1.6,.4,1)}
+.js .seen{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.js .stick,.js li{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<svg class="web" style="top:0;left:0" viewBox="0 0 200 200" aria-hidden="true"></svg>
+<div id="hang" aria-hidden="true"><div id="thread"></div><svg viewBox="0 0 60 50" aria-hidden="true"><path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF0DC" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="27" r="14" fill="#FFF0DC"/><circle cx="25" cy="27" r="4" fill="#790B13"/><circle cx="35" cy="27" r="4" fill="#790B13"/></svg></div>
+<header><span>Aura Gang</span><span id="hint">Drag to spin</span></header>
+<h1 id="title"></h1>
+<canvas id="c" role="img" aria-label="Rotating 3D particle shape"></canvas>
+<nav aria-label="Choose a section"></nav>
+<p id="text"></p>
+<a class="cta" id="cta" href="#"></a>
+<p id="note" role="status"></p>
+<div class="stick"><svg viewBox="0 0 60 50" aria-hidden="true"><path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#790B13" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="27" r="14" fill="#790B13"/><circle cx="25" cy="27" r="4" fill="#FFF0DC"/><circle cx="35" cy="27" r="4" fill="#FFF0DC"/></svg>Hang tight</div>
+<ul id="list"></ul>
+<div class="stick r"><svg viewBox="0 0 60 50" aria-hidden="true"><path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#790B13" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="27" r="14" fill="#790B13"/><circle cx="25" cy="27" r="4" fill="#FFF0DC"/><circle cx="35" cy="27" r="4" fill="#FFF0DC"/></svg>Caught in the aura</div>
+<div class="stick">Fresh from the web</div>
+<svg class="web" style="bottom:0;right:0;rotate:180deg" viewBox="0 0 200 200" aria-hidden="true"></svg>
+<div style="height:190px"></div>
+</main>
+<script>
+const TAU=Math.PI*2, N=1400;
+// Shapes return [x,y,z] for point i, roughly within -1..1
+const ring=i=>{const u=i/N*TAU*37,v=i/N*TAU,r=.8+.24*Math.cos(u);return[r*Math.cos(v),r*Math.sin(v),.24*Math.sin(u)]};
+const cube=i=>{const f=i%6,a=((i*.618)%1)*1.3-.65,b=((i*.414)%1)*1.3-.65,s=f%2?.65:-.65;return f<2?[s,a,b]:f<4?[a,s,b]:[a,b,s]};
+const globe=i=>{const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),t=i*2.39996;return[r*Math.cos(t)*.95,y*.95,r*Math.sin(t)*.95]};
+const web=i=>{let r,a;if(i%2){const j=(i-1)/2,f=Math.floor(j/5)/140;a=f*TAU;r=(j%5+1)/5*(1-.12*Math.sin((f*10%1)*Math.PI))}else{a=(i/2%10)/10*TAU;r=Math.floor(i/20)/70}return[r*Math.cos(a),r*Math.sin(a),.45*r*r-.2]};
+const MODES={
+ Rewards:{title:"Claim your drop",shape:web,text:"See current campaigns and read the rules before you claim.",cta:"View campaigns",url:"",list:["Who can join and when it ends","How to claim, step by step"]},
+ Shop:{title:"Wear the aura",shape:cube,text:"Hoodies, tees and limited releases from the gang.",cta:"Browse the collection",url:"",list:["Sizes and delivery details","Returns and exchanges"]},
+ Community:{title:"Join the gang",shape:globe,text:"Get new drops and announcements first.",cta:"Join on Telegram",url:"https://t.me/+7HpLlgMG-nE0OTk1",list:["WhatsApp and Telegram updates","Community rules"]}
+};
+const $=id=>document.getElementById(id), c=$("c"), x=c.getContext("2d");
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let target=web, pts=[...Array(N)].map((_,i)=>web(i)), ry=.5, rx=-.4, drag=null, W, H;
+function size(){const d=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+function draw(){
+ x.clearRect(0,0,W,H);
+ const cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx),S=Math.min(W,H)*.39;
+ pts.map((p,i)=>{
+  const t=target(i);for(let k=0;k<3;k++)p[k]+=(t[k]-p[k])*(still?1:.07);
+  const X=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy;
+  return[X,p[1]*cx-z*sx,p[1]*sx+z*cx];
+ }).sort((a,b)=>a[2]-b[2]).forEach(([X,Y,Z])=>{
+  const k=3/(3-Z),depth=Math.max(0,Math.min(1,(Z+1.1)/2.2));
+  x.fillStyle=`rgba(255,240,220,${.15+.85*depth})`;
+  x.beginPath();x.arc(W/2+X*S*k,H/2+Y*S*k,(.6+1.9*depth)*k*.8,0,TAU);x.fill();
+ });
+}
+function loop(){if(!drag&&!still)ry+=.006;draw();requestAnimationFrame(loop)}
+function show(name){
+ const m=MODES[name];target=m.shape;
+ $("title").textContent=m.title;$("text").textContent=m.text;$("note").textContent="";
+ $("cta").textContent=m.cta;$("cta").href=m.url||"#";
+ $("cta").onclick=e=>{if(!m.url){e.preventDefault();$("note").textContent="Link not added yet."}};
+ $("list").replaceChildren(...m.list.map(t=>Object.assign(document.createElement("li"),{textContent:t})));
+ reveal();
+ document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===name));
+}
+Object.keys(MODES).forEach(n=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>show(n);document.querySelector("nav").append(b)});
+// Corner webs, spider drop and pop-in on scroll
+document.querySelectorAll(".web").forEach(w=>{
+ const A=[0,18,36,54,72,90].map(d=>d*Math.PI/180), P=(r,a)=>(r*Math.cos(a)).toFixed(1)+" "+(r*Math.sin(a)).toFixed(1);
+ let d=A.map(a=>`M0 0L${P(200,a)}`);
+ for(let r=35;r<=180;r+=29) d.push("M"+P(r,0)+A.slice(1).map((a,i)=>`Q${P(r*.86,(a+A[i])/2)} ${P(r,a)}`).join(""));
+ w.innerHTML=d.map(v=>`<path pathLength="1" d="${v}"/>`).join("");
+});
+document.documentElement.classList.add("js");
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("seen")})):null;
+function reveal(){document.querySelectorAll(".stick,li").forEach(el=>io?io.observe(el):el.classList.add("seen"))}
+function onScroll(){
+ const max=document.documentElement.scrollHeight-innerHeight, t=max>0?Math.min(1,scrollY/max):1;
+ $("thread").style.height=40+t*(innerHeight-130)+"px";
+ document.querySelectorAll(".web").forEach(w=>w.style.setProperty("--draw",still?1:.45+.55*t));
+ if(!still)rx=-.4+t*.9;
+}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-drag[0])*.01;rx-=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY]};
+c.onpointerup=c.onpointercancel=()=>drag=null;
+addEventListener("resize",size);size();show("Rewards");loop();
+</script>
+</body>
+</html>

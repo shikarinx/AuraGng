@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Aura Gang</title>
+
+  <meta name="description" content="Active offers, vouchers, and bonus drops tagged clearly so you can swipe and jump straight in.">
+  <meta name="theme-color" content="#070608">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Aura Gang">
+  <meta property="og:description" content="Active offers, vouchers, and bonus drops tagged clearly so you can swipe and jump straight in.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+
+  <!-- App Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=15">
+</head>
+<body id="top">
+
+  <!-- Ambient Liquid Obsidian Background -->
+  <div class="liquid-bg" aria-hidden="true">
+    <div class="liquid-blob liquid-blob-a"></div>
+    <div class="liquid-blob liquid-blob-b"></div>
+    <div class="liquid-blob liquid-blob-c"></div>
+  </div>
+
+  <!-- Decorative Corner Spiderwebs -->
+  <div class="web-layer" aria-hidden="true">
+    <svg class="web web-tl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+    <svg class="web web-br" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  </div>
+
+  <!-- Long Scroll-Linked Vertical Web Strand & Hanging Spider -->
+  <div class="spider-thread" id="spiderThread" aria-hidden="true"></div>
+  <div class="hang-spider" id="hangSpider" aria-hidden="true">
+    <svg viewBox="0 0 60 50" aria-hidden="true">
+      <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+      <circle cx="25" cy="27" r="4" fill="#C81422"/>
+      <circle cx="35" cy="27" r="4" fill="#C81422"/>
+    </svg>
+  </div>
+
+  <!-- Full-Viewport Interactive Web Shooter Layer -->
+  <svg class="web-shooter-layer" id="webShooterLayer" aria-hidden="true"></svg>
+
+  <div class="page-shell">
+
+    <!-- Floating Liquid Glass Header -->
+    <header class="site-header">
+      <a href="#top" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Aura Gang</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#offers" class="nav-link" aria-current="page">Offers</a>
+        <a href="terms.html" class="nav-link">Terms</a>
+        <a href="privacy.html" class="nav-link">Privacy</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="web-trigger-btn" data-web-shoot="both">Shoot Web</button>
+        <a href="#offers" class="header-hint">Swipe</a>
+        <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="header-cta" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- Monumental Hero: Radial Web + Sweeping Light + Wordmark behind 3D Web -->
+      <section class="hero" aria-labelledby="heroTitle">
+        <svg class="hero-radial-web" viewBox="0 0 600 600" aria-hidden="true"></svg>
+        <div class="hero-sheen" aria-hidden="true"></div>
+
+        <div class="hero-wordmark-stage">
+          <h1 class="hero-title" id="heroTitle">Aura Gang</h1>
+          <div class="hero-canvas-layer">
+            <canvas class="particle-canvas" id="particleCanvas" role="img" aria-label="Interactive rotating 3D web particle shape"></canvas>
+          </div>
+        </div>
+
+        <div class="hero-meta">
+          <p class="mode-kicker">
+            <span>Live drops</span>
+            <span class="kicker-sep" aria-hidden="true">·</span>
+            <span>Swipe deck</span>
+          </p>
+
+          <p class="hero-sub">Every active offer in one obsidian panel with clear labels for Cashback, Bank, UPI, Gift Voucher, Recharge, App, and SMS Tasks.</p>
+
+          <div class="hero-actions">
+            <a class="cta" href="#offers">Swipe offers</a>
+            <button type="button" class="cta-secondary" data-web-shoot="both">Shoot Web</button>
+            <a class="cta-secondary" href="https://t.me/+7HpLlgMG-nE0OTk1" target="_blank" rel="noopener noreferrer">Join Telegram</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Horizontal Swiping Offer Deck -->
+      <section class="offer-section" id="offers" aria-labelledby="offerHeading">
+        <div class="deck-header">
+          <div>
+            <h2 class="section-heading" id="offerHeading">Active offers</h2>
+            <p class="deck-sub">Swipe left or right to browse every live card.</p>
+          </div>
+
+          <div class="deck-controls" aria-label="Offer deck controls">
+            <span class="deck-counter" id="deckCounter">01 / 08</span>
+            <button type="button" class="deck-arrow" id="deckPrev" aria-label="Previous offer" disabled>←</button>
+            <button type="button" class="deck-arrow" id="deckNext" aria-label="Next offer">→</button>
+          </div>
+        </div>
+
+        <div class="deck-viewport" id="deckViewport" tabindex="0" role="region" aria-label="Swipeable offer cards">
+
+          <a href="bhim.html" class="spidy-card is-active" aria-label="01 BHIM Milestone Offer, flat ₹30 or ₹20 cashback after 8 transactions of ₹21. Cashback, UPI, App. Open full details">
+            <svg class="card-web card-web-tr" viewBox="0 0 200 200" aria-hidden="true"></svg>
+            <svg class="card-web card-web-bl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+
+            <div class="spidy-card-top">
+              <span class="spidy-card-num">01</span>
+              <p class="spidy-card-kicker">
+                <span>Cashback</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>UPI</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>App</span>
+              </p>
+            </div>
+
+            <div class="spidy-card-main">
+              <h3 class="spidy-card-title">BHIM Milestone</h3>
+              <div class="spidy-card-profit">
+                <span class="spidy-profit-value">₹30 / ₹20 back</span>
+                <span class="spidy-profit-sub">8 txns × ₹21 · BHIM App</span>
+              </div>
+            </div>
+
+            <div class="spidy-card-foot">
+              <span class="spidy-spider" aria-hidden="true">
+                <svg viewBox="0 0 60 50" aria-hidden="true">
+                  <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+                  <circle cx="25" cy="27" r="4" fill="#C81422"/>
+                  <circle cx="35" cy="27" r="4" fill="#C81422"/>
+                </svg>
+              </span>
+              <span class="spidy-card-btn">Full details →</span>
+            </div>
+          </a>
+
+          <a href="paytm.html" class="spidy-card" aria-label="02 Paytm Data Offer, 1GB or 2GB data at ₹1 for Vi, Airtel, and BSNL. Paid Loot, Recharge, App. Open full details and promo codes">
+            <svg class="card-web card-web-tr" viewBox="0 0 200 200" aria-hidden="true"></svg>
+            <svg class="card-web card-web-bl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+
+            <div class="spidy-card-top">
+              <span class="spidy-card-num">02</span>
+              <p class="spidy-card-kicker">
+                <span>Paid Loot</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>Recharge</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>App</span>
+              </p>
+            </div>
+
+            <div class="spidy-card-main">
+              <h3 class="spidy-card-title">Paytm Data Offer</h3>
+              <div class="spidy-card-profit">
+                <span class="spidy-profit-value">Data @ ₹1</span>
+                <span class="spidy-profit-sub">Vi · Airtel · BSNL</span>
+              </div>
+            </div>
+
+            <div class="spidy-card-foot">
+              <span class="spidy-spider" aria-hidden="true">
+                <svg viewBox="0 0 60 50" aria-hidden="true">
+                  <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+                  <circle cx="25" cy="27" r="4" fill="#C81422"/>
+                  <circle cx="35" cy="27" r="4" fill="#C81422"/>
+                </svg>
+              </span>
+              <span class="spidy-card-btn">Full details →</span>
+            </div>
+          </a>
+
+          <a href="uonomaster.html" class="spidy-card" aria-label="03 Uono Master, ₹60 sign up bonus. Free Loot, App, Bank, UPI, SMS Tasks. Open full details and video">
+            <svg class="card-web card-web-tr" viewBox="0 0 200 200" aria-hidden="true"></svg>
+            <svg class="card-web card-web-bl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+
+            <div class="spidy-card-top">
+              <span class="spidy-card-num">03</span>
+              <p class="spidy-card-kicker">
+                <span>Free Loot</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>App</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>Bank / UPI</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>5 SMS Tasks</span>
+              </p>
+            </div>
+
+            <div class="spidy-card-main">
+              <h3 class="spidy-card-title">Uono Master</h3>
+              <div class="spidy-card-profit">
+                <span class="spidy-profit-value">₹60 sign up</span>
+                <span class="spidy-profit-sub">Min withdraw ₹100 · Video</span>
+              </div>
+            </div>
+
+            <div class="spidy-card-foot">
+              <span class="spidy-spider" aria-hidden="true">
+                <svg viewBox="0 0 60 50" aria-hidden="true">
+                  <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+                  <circle cx="25" cy="27" r="4" fill="#C81422"/>
+                  <circle cx="35" cy="27" r="4" fill="#C81422"/>
+                </svg>
+              </span>
+              <span class="spidy-card-btn">Full details →</span>
+            </div>
+          </a>
+
+          <a href="lazypay.html" class="spidy-card" aria-label="04 LazyPay ₹10 Amazon Gift Card at ₹5. Paid Loot, Gift Voucher, App. Open full details">
+            <svg class="card-web card-web-tr" viewBox="0 0 200 200" aria-hidden="true"></svg>
+            <svg class="card-web card-web-bl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+
+            <div class="spidy-card-top">
+              <span class="spidy-card-num">04</span>
+              <p class="spidy-card-kicker">
+                <span>Paid Loot</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>Gift Voucher</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>App</span>
+              </p>
+            </div>
+
+            <div class="spidy-card-main">
+              <h3 class="spidy-card-title">LazyPay Amazon Card</h3>
+              <div class="spidy-card-profit">
+                <span class="spidy-profit-value">₹5 for ₹10</span>
+                <span class="spidy-profit-sub">50% off · LazyPay App</span>
+              </div>
+            </div>
+
+            <div class="spidy-card-foot">
+              <span class="spidy-spider" aria-hidden="true">
+                <svg viewBox="0 0 60 50" aria-hidden="true">
+                  <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+                  <circle cx="25" cy="27" r="4" fill="#C81422"/>
+                  <circle cx="35" cy="27" r="4" fill="#C81422"/>
+                </svg>
+              </span>
+              <span class="spidy-card-btn">Full details →</span>
+            </div>
+          </a>
+
+          <a href="offer.html" class="spidy-card" aria-label="05 Amazon Voucher Offer, ₹25 profit. Paid Loot, UPI, Gift Voucher. Open full details and video walkthrough">
+            <svg class="card-web card-web-tr" viewBox="0 0 200 200" aria-hidden="true"></svg>
+            <svg class="card-web card-web-bl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+
+            <div class="spidy-card-top">
+              <span class="spidy-card-num">05</span>
+              <p class="spidy-card-kicker">
+                <span>Paid Loot</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>UPI</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>Gift Voucher</span>
+              </p>
+            </div>
+
+            <div class="spidy-card-main">
+              <h3 class="spidy-card-title">Amazon Voucher Offer</h3>
+              <div class="spidy-card-profit">
+                <span class="spidy-profit-value">₹25 profit</span>
+                <span class="spidy-profit-sub">Pay ₹50 · Till 31 Dec</span>
+              </div>
+            </div>
+
+            <div class="spidy-card-foot">
+              <span class="spidy-spider" aria-hidden="true">
+                <svg viewBox="0 0 60 50" aria-hidden="true">
+                  <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+                  <circle cx="25" cy="27" r="4" fill="#C81422"/>
+                  <circle cx="35" cy="27" r="4" fill="#C81422"/>
+                </svg>
+              </span>
+              <span class="spidy-card-btn">Full details →</span>
+            </div>
+          </a>
+
+          <a href="quiz.html" class="spidy-card" aria-label="06 Super Chennai Quiz, ₹300 daily reward. Free Loot, Gift Voucher, Min 18–24 XP. Open full details">
+            <svg class="card-web card-web-tr" viewBox="0 0 200 200" aria-hidden="true"></svg>
+            <svg class="card-web card-web-bl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+
+            <div class="spidy-card-top">
+              <span class="spidy-card-num">06</span>
+              <p class="spidy-card-kicker">
+                <span>Free Loot</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>Gift Voucher</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>Min 18–24 XP</span>
+              </p>
+            </div>
+
+            <div class="spidy-card-main">
+              <h3 class="spidy-card-title">Super Chennai Quiz</h3>
+              <div class="spidy-card-profit">
+                <span class="spidy-profit-value">₹300 reward</span>
+                <span class="spidy-profit-sub">3 winners daily · 1× / number</span>
+              </div>
+            </div>
+
+            <div class="spidy-card-foot">
+              <span class="spidy-spider" aria-hidden="true">
+                <svg viewBox="0 0 60 50" aria-hidden="true">
+                  <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+                  <circle cx="25" cy="27" r="4" fill="#C81422"/>
+                  <circle cx="35" cy="27" r="4" fill="#C81422"/>
+                </svg>
+              </span>
+              <span class="spidy-card-btn">Full details →</span>
+            </div>
+          </a>
+
+          <a href="vi.html" class="spidy-card" aria-label="07 Vi Buy 1 Get 1 Recharge Offer, ₹349 free. Paid Loot, Recharge, App. Open full details">
+            <svg class="card-web card-web-tr" viewBox="0 0 200 200" aria-hidden="true"></svg>
+            <svg class="card-web card-web-bl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+
+            <div class="spidy-card-top">
+              <span class="spidy-card-num">07</span>
+              <p class="spidy-card-kicker">
+                <span>Paid Loot</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>Recharge</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>App</span>
+              </p>
+            </div>
+
+            <div class="spidy-card-main">
+              <h3 class="spidy-card-title">Vi BOGO Recharge</h3>
+              <div class="spidy-card-profit">
+                <span class="spidy-profit-value">₹349 free</span>
+                <span class="spidy-profit-sub">56 days · 1.5GB/day</span>
+              </div>
+            </div>
+
+            <div class="spidy-card-foot">
+              <span class="spidy-spider" aria-hidden="true">
+                <svg viewBox="0 0 60 50" aria-hidden="true">
+                  <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+                  <circle cx="25" cy="27" r="4" fill="#C81422"/>
+                  <circle cx="35" cy="27" r="4" fill="#C81422"/>
+                </svg>
+              </span>
+              <span class="spidy-card-btn">Full details →</span>
+            </div>
+          </a>
+
+          <a href="winfix.html" class="spidy-card" aria-label="08 Winfix ₹100 Bonus. Free Loot, Bank, 18+. Open full details">
+            <svg class="card-web card-web-tr" viewBox="0 0 200 200" aria-hidden="true"></svg>
+            <svg class="card-web card-web-bl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+
+            <div class="spidy-card-top">
+              <span class="spidy-card-num">08</span>
+              <p class="spidy-card-kicker">
+                <span>Free Loot</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>Bank</span>
+                <span class="kicker-sep" aria-hidden="true">·</span>
+                <span>18+</span>
+              </p>
+            </div>
+
+            <div class="spidy-card-main">
+              <h3 class="spidy-card-title">Winfix Bonus</h3>
+              <div class="spidy-card-profit">
+                <span class="spidy-profit-value">₹100 free</span>
+                <span class="spidy-profit-sub">Code: freecash100</span>
+              </div>
+            </div>
+
+            <div class="spidy-card-foot">
+              <span class="spidy-spider" aria-hidden="true">
+                <svg viewBox="0 0 60 50" aria-hidden="true">
+                  <path d="M20 22L6 10L2 18M19 27L4 25L1 34M21 32L9 38L8 47M25 35L19 45L21 49M40 22L54 10L58 18M41 27L56 25L59 34M39 32L51 38L52 47M35 35L41 45L39 49" fill="none" stroke="#FFF4EA" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="30" cy="27" r="14" fill="#FFF4EA"/>
+                  <circle cx="25" cy="27" r="4" fill="#C81422"/>
+                  <circle cx="35" cy="27" r="4" fill="#C81422"/>
+                </svg>
+              </span>
+              <span class="spidy-card-btn">Full details →</span>
+            </div>
+          </a>
+
+        </div>
+
+        <div class="deck-dots" id="deckDots" aria-label="Offer slides"></div>
+      </section>
+
+      <!-- Interactive Web Shooters Strip -->
+      <section class="shooters-strip" aria-labelledby="shootersTitle">
+        <div class="shooters-copy">
+          <h2 id="shootersTitle">Web shooters</h2>
+          <p>Fire long silk strands across the screen or drag the hanging spider as you scroll down.</p>
+        </div>
+
+        <div class="shooters-btns">
+          <button type="button" class="cta-secondary" data-web-shoot="left">Left shooter</button>
+          <button type="button" class="cta" data-web-shoot="both">Double shoot</button>
+          <button type="button" class="cta-secondary" data-web-shoot="right">Right shooter</button>
+        </div>
+      </section>
+
+      <!-- Quick Notes -->
+      <section class="details-section" aria-label="Quick notes">
+        <ul class="details-list">
+          <li>
+            <span class="item-index">01</span>
+            <div class="item-body">
+              <h3 class="item-title">Check the labels on every card</h3>
+              <p class="item-desc">Each swipeable card clearly notes Free Loot, Paid Loot, or Cashback plus Bank, UPI, Gift Voucher, Recharge, App, or SMS Tasks.</p>
+            </div>
+          </li>
+          <li>
+            <span class="item-index">02</span>
+            <div class="item-body">
+              <h3 class="item-title">Open full details before starting</h3>
+              <p class="item-desc">Tap any card to read step-by-step guides, copy promo or invite codes, view screenshots, and watch walkthrough videos.</p>
+            </div>
+          </li>
+          <li>
+            <span class="item-index">03</span>
+            <div class="item-body">
+              <h3 class="item-title">Read campaign rules first</h3>
+              <p class="item-desc">Verify eligibility, withdrawal minimums, fees, and expiry windows on the linked app or website before paying or sharing details.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Symbiote Liquid Drip Transition -->
+    <div class="liquid-drip-wrap" aria-hidden="true">
+      <svg class="liquid-drip-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,0 L1440,0 L1440,34 C1380,34 1372,88 1344,88 C1316,88 1310,36 1254,36 C1190,36 1184,112 1152,112 C1120,112 1112,32 1038,32 C972,32 968,78 938,78 C908,78 898,28 824,28 C762,28 756,104 720,104 C684,104 676,34 612,34 C548,34 542,84 510,84 C478,84 470,30 398,30 C332,30 326,110 294,110 C262,110 256,36 184,36 C126,36 118,74 88,74 C58,74 50,30 0,30 Z" fill="#790B13" opacity="0.52"/>
+        <path d="M0,0 L1440,0 L1440,18 C1392,18 1384,62 1360,62 C1336,62 1326,18 1262,18 C1202,18 1196,86 1168,86 C1140,86 1134,16 1048,16 C986,16 978,56 952,56 C926,56 916,14 832,14 C774,14 764,74 734,74 C704,74 696,20 622,20 C562,20 554,60 526,60 C498,60 490,14 408,14 C346,14 338,78 310,78 C282,78 274,18 194,18 C136,18 128,50 104,50 C80,50 72,14 0,14 Z" fill="#C81422" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand">Aura Gang</p>
+          <p class="footer-tagline">Active offers, guides, and community updates in one place.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="https://t.me/+7HpLlgMG-nE0OTk1" class="footer-link" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://chat.whatsapp.com/J03gquESyHe4MVMhbOL6Bq?s=cl&p=a&iam=2" class="footer-link" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="terms.html" class="footer-link">Terms</a>
+          <a href="privacy.html" class="footer-link">Privacy</a>
+        </nav>
+      </div>
+
+      <p class="footer-legal">© <span id="currentYear">2026</span> Aura Gang. Always read linked campaign terms before joining.</p>
+    </footer>
+
+  </div>
+
+  <script src="main.js?v=15" defer></script>
+</body>
+</html>
