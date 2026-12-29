@@ -105,6 +105,9 @@ function resolveConfinedPath(fileName) {
 const assetRegistry = new Map();
 for (const [route, meta] of PUBLIC_ASSETS.entries()) {
   const filePath = resolveConfinedPath(meta.file);
+  if (!fs.existsSync(filePath)) {
+    continue;
+  }
   const content = fs.readFileSync(filePath);
   const hash = crypto.createHash("sha256").update(content).digest("hex");
   const contentType = meta.type.startsWith("image/")
@@ -334,14 +337,18 @@ app.use((req, res) => {
   return res.status(200).send(fileBuffer);
 });
 
-const server = app.listen(PORT, HOST, () => {
-  console.log(`Aura Gang server listening on http://${HOST}:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  const server = app.listen(PORT, HOST, () => {
+    console.log(`Aura Gang server listening on http://${HOST}:${PORT}`);
+  });
 
-function shutdown() {
-  clearInterval(rateCleanup);
-  server.close(() => process.exit(0));
+  function shutdown() {
+    clearInterval(rateCleanup);
+    server.close(() => process.exit(0));
+  }
+
+  process.on("SIGTERM", shutdown);
+  process.on("SIGINT", shutdown);
 }
 
-process.on("SIGTERM", shutdown);
-process.on("SIGINT", shutdown);
+export default app;
